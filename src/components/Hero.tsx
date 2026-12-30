@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { asset } from '../lib/asset';
 
 interface HeroProps {
@@ -14,7 +15,13 @@ export const Hero: React.FC<HeroProps> = ({ ready, abducted, onAbduct }) => (
     <h1 className={ready ? 'hero-name is-built' : 'hero-name'}>Nathan Wang</h1>
     <div className="hero-copy">
       <p className="hero-line">I build useful software and ship fast.</p>
-      <p>Software engineer in Madison, Wisconsin.</p>
+      <p>
+        Software developer at IBM, on watsonx Orchestrate. Also a competitive Excel player,{' '}
+        <Link className="text-link" to="/#press">
+          as seen in The Washington Post
+        </Link>
+        .
+      </p>
       <div className="actions">
         <a className="button" href={asset('nathan-wang-resume.pdf')} target="_blank" rel="noopener noreferrer">
           Resume

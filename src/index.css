@@ -325,6 +325,26 @@ h3 {
   color: var(--accent);
 }
 
+.headline {
+  margin-top: 28px;
+  font: 900 clamp(1.5rem, 2.7vw, 2.5rem) / 1.12 var(--display);
+  font-stretch: 80%;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.headline footer {
+  margin-top: 10px;
+  font: 600 1rem/1.5 'Familjen Grotesk Variable', system-ui, sans-serif;
+  color: var(--muted);
+}
+
+.text-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Skills ---------- */
 
 .band {
@@ -656,6 +676,7 @@ h3 {
 @media (min-aspect-ratio: 9 / 10) {
   #experience,
   #projects,
+  #press,
   #contact {
     scroll-margin-top: -25vh;
   }
