@@ -12,6 +12,8 @@ export interface StopView {
   /** 0 = off, 1 = full tractor beam. */
   beam: number;
   scale: number;
+  /** Where the text panel sits: 1 = left, -1 = right, 0 = none. The subject moves to the other side. */
+  side: number;
 }
 
 const SPACING = 64;
@@ -19,15 +21,15 @@ const SPACING = 64;
 const view = (index: number, v: Omit<StopView, 'x'>): StopView => ({ x: index * SPACING, ...v });
 
 export const views: Record<StopId, StopView> = {
-  hero: view(0, { camera: [0, 5.5, 35], look: [0, 5.6, 0], ufo: [0, 11.5, 0], beam: 1, scale: 1 }),
-  att: view(1, { camera: [4, 4, 27], look: [0, 7, 0], ufo: [3, 13, 2], beam: 1, scale: 1 }),
-  lumen: view(2, { camera: [-7, 5.5, 23], look: [0, 4.6, 0], ufo: [0, 10.5, 1], beam: 0.8, scale: 0.9 }),
-  uw: view(3, { camera: [8, 6, 29], look: [0, 6, 0], ufo: [10, 12, 4], beam: 0, scale: 0.9 }),
-  exact: view(4, { camera: [0, 13, 25], look: [0, 3, 0], ufo: [0, 10, 0], beam: 1, scale: 1 }),
-  attentioflow: view(5, { camera: [-6, 6, 25], look: [0, 6, 0], ufo: [9, 12.5, -3], beam: 0, scale: 0.8 }),
-  fetch: view(6, { camera: [4, 4, 22], look: [0, 4.8, 0], ufo: [-7, 11, -4], beam: 0, scale: 0.8 }),
-  sightings: view(7, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55 }),
-  contact: view(8, { camera: [0, 4.5, 25], look: [0, 4.6, 0], ufo: [1, 4.2, 2], beam: 0.7, scale: 1.25 })
+  hero: view(0, { camera: [0, 6, 35], look: [0, 4.9, 0], ufo: [0, 11, 0], beam: 1, scale: 1, side: 0 }),
+  att: view(1, { camera: [4, 4, 28], look: [0, 7.6, 0], ufo: [3, 12.4, 2], beam: 1, scale: 0.9, side: 1 }),
+  lumen: view(2, { camera: [-7, 5.5, 24], look: [0, 5.2, 0], ufo: [0, 9.8, 1], beam: 0.8, scale: 0.8, side: 1 }),
+  uw: view(3, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
+  exact: view(4, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
+  attentioflow: view(5, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
+  fetch: view(6, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
+  sightings: view(7, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
+  contact: view(8, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
 };
 
 export interface Stop {
@@ -170,17 +172,17 @@ const uw = (): Stop => {
         threats.setMatrixAt(i, dummy.matrix);
       });
       threats.instanceMatrix.needsUpdate = true;
-      shieldMaterial.opacity = 0.2 + hit * 0.3;
+      shieldMaterial.opacity = 0.34 + hit * 0.3;
       shield.rotation.y = t * 0.05;
     }
   };
 };
 
-const COLUMNS = 28;
-const ROWS = 18;
+const COLUMNS = 21;
+const ROWS = 24;
 
 const exact = (): Stop => {
-  // One laptop per retired device: 28 × 18 = 504.
+  // One laptop per retired device: 21 × 24 = 504.
   const base = new THREE.BoxGeometry(0.62, 0.05, 0.44);
   const lid = new THREE.BoxGeometry(0.62, 0.44, 0.04).translate(0, 0.22, -0.24);
   const count = COLUMNS * ROWS;
@@ -190,13 +192,13 @@ const exact = (): Stop => {
   return {
     object: group(shells, screens),
     update: (t) => {
-      const beamX = Math.sin(t * 0.32) * 11;
+      const beamX = exactBeamX(t);
       const heading = Math.cos(t * 0.32) >= 0 ? 1 : -1;
       for (let i = 0; i < count; i++) {
         const column = i % COLUMNS;
         const row = Math.floor(i / COLUMNS);
-        const x = (column - (COLUMNS - 1) / 2) * 0.92;
-        const z = (row - (ROWS - 1) / 2) * 0.95;
+        const x = (column - (COLUMNS - 1) / 2) * 0.84;
+        const z = (row - (ROWS - 1) / 2) * 0.74;
         // How far the beam has passed this device, in the direction of travel.
         const passed = (beamX - x) * heading + rand(i) * 1.4;
         const reach = Math.max(0, 1 - Math.abs(z) / 9);
@@ -217,13 +219,13 @@ const exact = (): Stop => {
 };
 
 /** The beam at the Exact Sciences stop sweeps with the devices it lifts. */
-export const exactBeamX = (t: number) => Math.sin(t * 0.32) * 11;
+export const exactBeamX = (t: number) => Math.sin(t * 0.32) * 8;
 
 const attentioflow = (): Stop => {
   // A neural net growing as an orchard: each neuron is a tree, each weight a vine.
   const layers = [5, 7, 7, 4, 2];
   const nodes = layers.map((size, l) =>
-    Array.from({ length: size }, (_, i) => new THREE.Vector3((l - 2) * 3.7, 6.2 + (i - (size - 1) / 2) * 1.6, (rand(l * 10 + i) - 0.5) * 3))
+    Array.from({ length: size }, (_, i) => new THREE.Vector3((l - 2) * 3, 6.2 + (i - (size - 1) / 2) * 1.6, (rand(l * 10 + i) - 0.5) * 3))
   );
   const object = group();
   const crowns: { m: THREE.Mesh; layer: number; seed: number }[] = [];
@@ -251,12 +253,12 @@ const attentioflow = (): Stop => {
       for (const { m, layer, seed } of crowns) {
         const hit = Math.max(0, 1 - Math.abs(wave - layer) * 1.6) * (0.4 + rand(seed + Math.floor(t * 0.35)) * 0.6);
         m.scale.setScalar(1 + hit * 0.45);
-        (m.material as THREE.MeshLambertMaterial).emissive.set('#ffb45c').multiplyScalar(hit * 0.7);
+        (m.material as THREE.MeshLambertMaterial).emissive.set('#ff9a5c').multiplyScalar(0.16 + hit * 0.6);
       }
       for (let i = 0; i < signals.count; i++) {
         const cycle = Math.floor(t * 0.35);
         const [a, b] = links[Math.floor(rand(i + cycle * 71) * links.length)];
-        const u = wave - (a.x / 3.7 + 2);
+        const u = wave - (a.x / 3 + 2);
         dummy.position.copy(a).lerp(b, THREE.MathUtils.clamp(u, 0, 1));
         dummy.rotation.set(0, 0, 0);
         dummy.scale.setScalar(u > 0 && u < 1 ? 1 : 0);
@@ -270,12 +272,12 @@ const attentioflow = (): Stop => {
 
 const fetchStop = (): Stop => {
   const { root, draw } = phone();
-  root.position.set(-2.4, 4.7, 0);
+  root.position.set(-2.8, 4.7, 0);
   root.rotation.set(-0.08, 0.32, 0.05);
   const retriever = dog();
-  retriever.root.position.set(4.6, 0, 2.4);
+  retriever.root.position.set(4, 0, 1.6);
   retriever.root.rotation.y = -0.3;
-  retriever.root.scale.setScalar(1.35);
+  retriever.root.scale.setScalar(1.5);
   const ball = mesh(new THREE.IcosahedronGeometry(0.32, 1), paint('#d9ea4a'));
   return {
     object: group(root, retriever.root, ball),
@@ -334,16 +336,16 @@ const sightings = (small: boolean): Stop & { points: THREE.ShaderMaterial } => {
       varying vec3 vTint; varying float vAlpha;
       void main() {
         float cycle = 0.5 - 0.5 * cos(time * 0.42);
-        float mixer = smoothstep(seed * 0.45, 0.55 + seed * 0.45, smoothstep(0.12, 0.8, cycle));
+        float mixer = smoothstep(seed * 0.45, 0.55 + seed * 0.45, smoothstep(0.03, 0.6, cycle));
         vec3 drift = vec3(sin(time * 0.6 + seed * 90.0), cos(time * 0.5 + seed * 70.0), sin(time * 0.4 + seed * 50.0));
         vec3 p = mix(position, target, mixer) + drift * mix(0.35, 0.09, mixer);
         p.x += sin(mixer * 3.1416) * (seed - 0.5) * 7.0;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        gl_PointSize = max(1.2, size * (0.6 + seed) * 46.0 / -mv.z);
+        gl_PointSize = max(1.2, size * mix(1.7, 1.0, stars) * (0.6 + seed) * 46.0 / -mv.z);
         vec3 bright = mix(vec3(1.0, 0.97, 0.85), tint, 0.35 + mixer * 0.65);
         // Pale lights vanish against a day sky, so they darken to ink.
-        vTint = mix(bright * bright * 0.42, bright, stars);
+        vTint = mix(tint * tint * 0.3, bright, stars);
         vAlpha = 0.55 + 0.45 * sin(time * 2.0 + seed * 200.0);
       }`,
     fragmentShader: /* glsl */ `

@@ -73,8 +73,8 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
           c = mix(c, top, smoothstep(0.1, 0.5, d.y));
           vec3 s = normalize(vec3(0.34, sunHeight, -1.0));
           float a = distance(d, s);
-          c = mix(c, sun, smoothstep(0.5, 0.0, a) * 0.35);
-          c = mix(c, sun, smoothstep(0.052, 0.049, a));
+          c = mix(c, sun, smoothstep(0.4, 0.0, a) * 0.28);
+          c = mix(c, sun, smoothstep(0.04, 0.0375, a));
           vec3 cell = floor(d * 130.0);
           vec3 local = fract(d * 130.0) - 0.5;
           float star = step(0.9945, hash(cell)) * smoothstep(0.32, 0.05, length(local));
@@ -142,10 +142,10 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   });
   const grassMaterial = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   const blade = new THREE.ConeGeometry(0.09, 0.6, 3).translate(0, 0.25, 0);
-  scatter(small ? 3500 : 9000, blade, grassMaterial, (i) => {
+  scatter(small ? 5000 : 14000, blade, grassMaterial, (i) => {
     matrix.position.set(roadX(i), 0, 24 - rand(i + 7000) * 40);
     matrix.rotation.set((rand(i) - 0.5) * 0.6, i, (rand(i + 1) - 0.5) * 0.6);
-    matrix.scale.setScalar(0.5 + rand(i + 3) * 0.9);
+    matrix.scale.setScalar(0.35 + rand(i + 3) * 0.55);
   });
   const wood = new THREE.MeshLambertMaterial({ color: '#8a6b4c', flatShading: true });
   const posts = ROAD_LENGTH / 4;
@@ -195,13 +195,13 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   });
   const rowWidth = [0, 1].map((row) => letters.filter((l) => l.row === row).reduce((sum, l) => sum + l.width, 0));
 
-  const herd = [[-13, 6, 0.3], [-7.5, 8.5, 2.6], [3, 7.5, 0.5], [9, 6.5, 2.9], [14, 4, 2.2], [-15, -5, 0], [12, -6, 2.7], [1, -8, 0.4]];
+  const herd = [[-13, 6, 0.3], [-8.5, 5.5, 2.6], [2.5, 4.5, 0.5], [9, 6, 2.9], [14, 4, 2.2], [-15, -5, 0], [12, -6, 2.7], [1, -8, 0.4]];
   herd.forEach(([x, z, heading]) => {
     const object = cow();
     const chute = parachute();
     chute.visible = false;
     object.add(chute);
-    const squeeze = small ? 0.45 : 1;
+    const squeeze = small ? 0.27 : 1;
     const body: Body = { object, home: new THREE.Vector3(x * squeeze, 0, z), velocity: new THREE.Vector3(), spin: new THREE.Vector3(), heading, radius: 2.1, isCow: true, away: 0, chute };
     object.position.copy(body.home);
     object.rotation.y = heading;
@@ -219,8 +219,8 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     for (const { body, row, offset } of letters) {
       const x = stacked ? offset - rowWidth[row] / 2 : offset + (row ? rowWidth[0] + gap : 0) - total / 2;
       body.home.set(x * scale, 0, stacked ? (row ? 4 : -2.5) : 0);
-      if (stacked && !row) body.home.y = scale * 1.12;
-      body.object.scale.set(scale, scale, scale * 1.1);
+      if (stacked && !row) body.home.y = scale * 1.5;
+      body.object.scale.set(scale, scale * 1.35, scale * 1.1);
       body.object.position.copy(body.home);
       body.object.rotation.set(0, 0, 0);
       body.velocity.set(0, 0, 0);
@@ -289,14 +289,14 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     const travel = Math.sin(k * Math.PI);
     frame.x = mix((v) => v.x);
     // Narrow screens stand further back to fit the same landmark.
-    const pull = (v: StopView) => (portrait ? (v === views.hero ? 1 : 1.32) : 1);
+    const pull = (v: StopView) => (portrait ? (v === views.hero ? 1 : 1.5) : 1);
     frame.camera.set(mix((v) => v.x + v.camera[0]), mix((v) => v.camera[1] + (portrait && v === views.hero ? 4 : 0)) + travel * 5, mix((v) => v.camera[2] * pull(v)) + travel * 8);
     frame.look.set(mix((v) => v.x + v.look[0]), mix((v) => v.look[1]), mix((v) => v.look[2]));
-    frame.ufo.set(mix((v) => v.x + v.ufo[0]), mix((v) => v.ufo[1]) + travel * 2, mix((v) => v.ufo[2]) + travel * 4);
+    frame.ufo.set(mix((v) => v.x + v.ufo[0]), mix((v) => v.ufo[1] - (portrait && v === views.hero ? 2.2 : 0)) + travel * 2, mix((v) => v.ufo[2]) + travel * 4);
     frame.beam = mix((v) => v.beam) * (1 - travel);
     frame.scale = mix((v) => v.scale);
     frame.travel = travel;
-    frame.shift = mix((v) => (v === views.hero ? 0 : 1));
+    frame.shift = mix((v) => v.side);
     frame.hero = clamp(1 - Math.abs(progress), 0, 1);
     const near = k < 0.5 ? a : b;
     return near;
@@ -392,7 +392,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
       const falling = body.chute?.visible;
       const caught = active && !falling && Math.hypot(dx, dz) < beamRadius + (isCow ? 0.2 : 0.4) && p.y < ship.position.y;
       if (caught) {
-        const top = isCow ? ship.position.y + 1 : home.y + 3.4;
+        const top = isCow ? ship.position.y + 1 : home.y + (small ? 1.4 : 3.4);
         velocity.y += ((top - p.y) * (isCow ? 1.7 : 3) - velocity.y * 1.5) * dt;
         const pull = isCow ? 5 : 0.6;
         velocity.x += (dx * pull - velocity.x * 2) * dt;
@@ -459,6 +459,8 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     grassMaterial.color.copy(colors.ground).multiplyScalar(0.85);
     treeMaterial.color.copy(colors.tree);
     letterMaterial.color.copy(colors.letter);
+    // The front faces are in shade; keep the name bright enough to read.
+    letterMaterial.emissive.copy(colors.letter).multiplyScalar(0.22 + values.stars * 0.22);
     ambient.color.copy(colors.ambientSky);
     ambient.groundColor.copy(colors.ambientGround);
     ambient.intensity = values.ambientPower;
@@ -487,7 +489,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     const w = innerWidth;
     const h = canvas.clientHeight;
     // Slide the picture out from behind the text panel.
-    camera.setViewOffset(w, h, portrait ? 0 : -w * 0.2 * frame.shift, portrait ? h * 0.2 * frame.shift : 0, w, h);
+    camera.setViewOffset(w, h, portrait ? 0 : -w * 0.2 * frame.shift, portrait ? h * (0.2 * Math.abs(frame.shift) + 0.15 * frame.hero) : 0, w, h);
     sky.position.copy(camera.position);
     sun.position.set(frame.x + 16, 34, 22);
     sun.target.position.set(frame.x, 2, 0);
@@ -591,7 +593,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   if (reducedMotion) {
     time = 5.5;
     // Pose one cow halfway up the beam.
-    const lifted = bodies.find((b) => b.isCow && b.home.z > 7)!;
+    const lifted = bodies.find((b) => b.isCow && b.home.z > 5)!;
     lifted.object.position.set(0, 5.6, 5);
     lifted.object.rotation.set(0.3, 0.5, 0.35);
     views.hero.ufo[2] = 5;

@@ -47,7 +47,7 @@ const rod = (from: THREE.Vector3, to: THREE.Vector3, radius: number, color: stri
 
 export const group = (...children: THREE.Object3D[]) => {
   const g = new THREE.Group();
-  g.add(...children);
+  if (children.length) g.add(...children);
   return g;
 };
 
@@ -128,6 +128,7 @@ export const dog = () => {
     soft([0.95, 0.5, 1.05], 0.2, gold, [0.3, 0.28, 0]),
     box([0.22, 1, 0.22], gold, [-0.42, 0.5, 0.24]),
     box([0.22, 1, 0.22], gold, [-0.42, 0.5, -0.24]),
+    soft([0.5, 0.8, 0.55], 0.18, gold, [-0.2, 1.65, 0], [0, 0, 0.3]),
     soft([0.75, 0.66, 0.68], 0.2, gold, [-0.34, 2, 0]),
     soft([0.48, 0.32, 0.4], 0.12, cream, [-0.78, 1.9, 0]),
     box([0.12, 0.13, 0.17], dark, [-1.02, 1.99, 0]),

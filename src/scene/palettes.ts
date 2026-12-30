@@ -75,6 +75,6 @@ export const palettes: Record<TimeTheme, Palette> = {
       beam: '#f3f58f',
       letter: '#fff3dc'
     },
-    values: { sunPower: 1.1, ambientPower: 1.5, stars: 1, beamAlpha: 0.42, spot: 520, sunHeight: 0.3 }
+    values: { sunPower: 1.5, ambientPower: 1.9, stars: 1, beamAlpha: 0.42, spot: 520, sunHeight: 0.2 }
   })
 };
