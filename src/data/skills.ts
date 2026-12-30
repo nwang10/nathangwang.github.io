@@ -1,90 +1,41 @@
-export interface SkillCategory {
-  category: string;
-  skills: Skill[];
-}
+/** Each skill, and where it was actually used. */
+export const places = {
+  att: 'AT&T',
+  lumen: 'Lumen',
+  uw: 'UW–Madison Cybersecurity',
+  exact: 'Exact Sciences',
+  attentioflow: 'AttentioFlow AI',
+  fetch: 'Fetch prototype',
+  sightings: 'UFO sightings',
+  site: 'This website'
+} as const;
 
-export interface Skill {
-  name: string;
-  level: number; // 1-5
-  icon?: string;
-}
+export type Place = keyof typeof places;
 
-export const skillsData: SkillCategory[] = [
-  {
-    category: 'Languages',
-    skills: [
-      { name: 'Python', level: 5 },
-      { name: 'Java', level: 5 },
-      { name: 'JavaScript', level: 4 },
-      { name: 'TypeScript', level: 4 },
-      { name: 'SQL', level: 4 },
-      { name: 'HTML/CSS', level: 5 },
-      { name: 'VBA', level: 3 }
-    ]
-  },
-  {
-    category: 'Frameworks & Libraries',
-    skills: [
-      { name: 'React', level: 4 },
-      { name: 'Django', level: 4 },
-      { name: 'Spring Boot', level: 4 },
-      { name: 'PyTorch', level: 4 },
-      { name: 'Pandas', level: 5 },
-      { name: 'NumPy', level: 5 },
-      { name: 'Matplotlib', level: 4 }
-    ]
-  },
-  {
-    category: 'Developer Tools',
-    skills: [
-      { name: 'Git', level: 5 },
-      { name: 'GitHub', level: 5 },
-      { name: 'Docker', level: 4 },
-      { name: 'Postman', level: 4 },
-      { name: 'VS Code', level: 5 },
-      { name: 'PyCharm', level: 4 },
-      { name: 'IntelliJ', level: 4 }
-    ]
-  },
-  {
-    category: 'Databases & APIs',
-    skills: [
-      { name: 'MongoDB', level: 5 },
-      { name: 'REST APIs', level: 5 },
-      { name: 'SQL Databases', level: 4 },
-      { name: 'API Design', level: 4 }
-    ]
-  },
-  {
-    category: 'Technologies & Platforms',
-    skills: [
-      { name: 'Active Directory', level: 4 },
-      { name: 'Okta', level: 4 },
-      { name: 'ServiceNow', level: 3 },
-      { name: 'CrowdStrike', level: 4 },
-      { name: 'Itential', level: 3 },
-      { name: 'Palo Alto', level: 3 },
-      { name: 'Elastic', level: 3 }
-    ]
-  },
-  {
-    category: 'Specializations',
-    skills: [
-      { name: 'Machine Learning', level: 4 },
-      { name: 'NLP', level: 4 },
-      { name: 'Cybersecurity', level: 4 },
-      { name: 'Cloud Engineering', level: 3 },
-      { name: 'Data Analysis', level: 5 }
-    ]
-  }
+export const skills: { name: string; used: Place[] }[] = [
+  { name: 'Python', used: ['att', 'lumen', 'exact', 'attentioflow', 'sightings'] },
+  { name: 'Cybersecurity', used: ['uw', 'exact', 'att'] },
+  { name: 'MongoDB', used: ['att', 'lumen'] },
+  { name: 'Machine learning', used: ['attentioflow', 'sightings', 'att'] },
+  { name: 'React', used: ['fetch', 'site'] },
+  { name: 'Java', used: ['att'] },
+  { name: 'TypeScript', used: ['fetch', 'site'] },
+  { name: 'Spring Boot', used: ['att'] },
+  { name: 'REST APIs', used: ['lumen', 'exact'] },
+  { name: 'PyTorch', used: ['attentioflow'] },
+  { name: 'Data analysis', used: ['sightings', 'exact'] },
+  { name: 'Django', used: ['lumen'] },
+  { name: 'NLP', used: ['sightings'] },
+  { name: 'SQL', used: ['sightings'] },
+  { name: 'CrowdStrike', used: ['exact'] },
+  { name: 'Three.js', used: ['site'] },
+  { name: 'Palo Alto', used: ['uw'] },
+  { name: 'Okta', used: ['exact'] },
+  { name: 'Active Directory', used: ['exact'] },
+  { name: 'Elastic', used: ['uw'] },
+  { name: 'VBA', used: ['exact'] }
 ];
 
-export const getAllSkills = (): string[] => {
-  const allSkills: string[] = [];
-  skillsData.forEach(category => {
-    category.skills.forEach(skill => {
-      allSkills.push(skill.name);
-    });
-  });
-  return allSkills;
-};
+export const alsoComfortableWith = [
+  'JavaScript', 'HTML/CSS', 'NumPy', 'Pandas', 'Matplotlib', 'BeautifulSoup', 'Docker', 'Git', 'Postman', 'ServiceNow', 'Itential'
+];
