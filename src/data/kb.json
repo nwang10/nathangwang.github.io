@@ -6,10 +6,9 @@
   ],
   "intents": {
     "projects": {
-      "response": "Ah, the good stuff! Nathan loves building things that actually work. Here are his favorites:\n\n🧠 **AttentioFlow AI** - A PyTorch-powered system that predicts when you're about to get distracted and nudges you back on track. Real-time inference, custom neural networks, the whole deal.\n\n📱 **Fetch Prototype** - Built a product demo so good, he presented it directly to the CEO and Chief of Staff. Talk about shipping fast!\n\n👽 **UFO Sightings Analysis** - Because who doesn't want to analyze 80,000+ UFO reports with NLP? K-Means clustering, sentiment analysis, the works.\n\nWhich one sounds interesting?",
+      "response": "Ah, the good stuff! Nathan loves building things that actually work. Here are his favorites:\n\n🧠 **AttentioFlow AI** - A PyTorch-powered system that predicts when you're about to get distracted and nudges you back on track. Real-time inference, custom neural networks, the whole deal.\n\n👽 **UFO Sightings Analysis** - Because who doesn't want to analyze 80,000+ UFO reports with NLP? K-Means clustering, sentiment analysis, the works.\n\nWhich one sounds interesting?",
       "followUp": [
         "Tell me about AttentioFlow",
-        "The Fetch story",
         "UFO project details",
         "Surprise me"
       ]
@@ -87,14 +86,6 @@
         "Other projects",
         "Your AI work",
         "Technical details"
-      ]
-    },
-    "fetch": {
-      "response": "**Fetch Product Prototype**\n\nA rapid product workflow prototype that I built and demoed directly to the **Fetch CEO and Chief of Staff**.\n\nThis project showcases my ability to:\n• Rapidly prototype product ideas\n• Build user-facing applications\n• Communicate technical work to executives\n• Ship fast and iterate based on feedback\n\nIt was an incredible learning experience in product development and stakeholder communication!",
-      "followUp": [
-        "Other projects",
-        "Your experience",
-        "Skills"
       ]
     },
     "ufo": {

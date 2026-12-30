@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { StopId } from './types';
-import { barn, box, cellTower, cow, diningTable, dog, glow, group, hall, mailbox, menuBoard, mesh, microphone, moo, paint, phone, serverRack, silo, spreadsheet, trophy, utilityPole } from './models';
+import { barn, box, cellTower, cow, diningTable, glow, group, hall, mailbox, menuBoard, mesh, microphone, moo, paint, serverRack, silo, spreadsheet, trophy, utilityPole } from './models';
 
 export interface StopView {
   /** Position along the road. Everything below is relative to it. */
@@ -29,10 +29,9 @@ export const views: Record<StopId, StopView> = {
   uw: view(5, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
   exact: view(6, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
   attentioflow: view(7, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
-  fetch: view(8, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
-  sightings: view(9, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
-  excel: view(10, { camera: [5, 4.4, 29], look: [0, 6.4, 0], ufo: [-6.4, 13.6, -3], beam: 0, scale: 0.7, side: 1 }),
-  contact: view(11, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
+  sightings: view(8, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
+  excel: view(9, { camera: [5, 4.4, 29], look: [0, 6.4, 0], ufo: [-6.4, 13.6, -3], beam: 0, scale: 0.7, side: 1 }),
+  contact: view(10, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
 };
 
 export interface Stop {
@@ -371,30 +370,6 @@ const attentioflow = (): Stop => {
   };
 };
 
-const fetchStop = (): Stop => {
-  const { root, draw } = phone();
-  root.position.set(-2.8, 4.7, 0);
-  root.rotation.set(-0.08, 0.32, 0.05);
-  const retriever = dog();
-  retriever.root.position.set(4, 0, 1.6);
-  retriever.root.rotation.y = -0.3;
-  retriever.root.scale.setScalar(1.5);
-  const ball = mesh(new THREE.IcosahedronGeometry(0.32, 1), paint('#d9ea4a'));
-  return {
-    object: group(root, retriever.root, ball),
-    update: (t) => {
-      draw(t * 42);
-      retriever.tail.rotation.y = Math.sin(t * 11) * 0.55;
-      const u = fract(t * 0.45);
-      const back = Math.floor(t * 0.45) % 2;
-      const k = back ? 1 - u : u;
-      ball.position.set(-1 + k * 4.4, 3 - k * 0.3 + Math.sin(u * Math.PI) * 4.2, 1 + k * 1.4);
-      ball.rotation.set(t * 5, t * 4, 0);
-      retriever.root.position.y = Math.max(0, Math.sin((k - 0.8) * 5 * Math.PI)) * (k > 0.8 ? 0.5 : 0);
-    }
-  };
-};
-
 export const SIGHTINGS = 80_000;
 
 const sightings = (small: boolean): Stop & { points: THREE.ShaderMaterial } => {
@@ -521,7 +496,6 @@ export const createStops = (small: boolean) => {
     uw: uw(),
     exact: exact(),
     attentioflow: attentioflow(),
-    fetch: fetchStop(),
     sightings: sky,
     excel: excel(),
     contact: contact()

@@ -27,15 +27,6 @@ export const projects: Project[] = [
     note: 'Code on request'
   },
   {
-    id: 'fetch',
-    title: 'Fetch prototype',
-    dates: '2024',
-    description: 'A working mobile product prototype, demoed directly to the CEO and Chief of Staff of Fetch.',
-    highlights: ['Went from idea to live demo as a rapid prototype.', 'Built as a user-facing mobile app.'],
-    technologies: ['React', 'TypeScript'],
-    note: 'Demo available on request'
-  },
-  {
     id: 'sightings',
     title: 'UFO sightings',
     dates: 'Sept 2022 – May 2023',

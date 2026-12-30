@@ -1,6 +1,5 @@
 export const funFacts = [
   "🏆 Nathan is a competitive Excel player: a Microsoft Excel Collegiate Challenge semifinalist, featured in The Washington Post.",
-  "🎯 Nathan's superpower? Shipping fast. He built the Fetch prototype demo in record time and presented it to the CEO!",
   "🧠 The AttentioFlow AI project uses PyTorch to predict when you're about to get distracted. It's like having a focus coach in your computer!",
   "👽 For the UFO project, Nathan analyzed 80,000+ sighting descriptions. Turns out people see a lot of weird stuff in the sky!",
   "💰 At Exact Sciences, Nathan's automation script saved the company $140,000 by identifying and removing over 2,000 unused accounts.",
@@ -16,10 +15,6 @@ export const projectDetails = [
   {
     title: "AttentioFlow AI Deep Dive",
     content: "Here's what makes AttentioFlow special:\n\n✨ **Real-time inference** with a PyTorch Neural Network\n🎯 **Temporal feature engineering** from digital interaction data using psutil and pynput\n🔔 **Proactive AI nudges** via the plyer library when distraction is detected\n💾 **Model persistence** with torch.save/load for continuous learning\n\nIt's basically a personal focus guardian powered by deep learning!"
-  },
-  {
-    title: "Fetch Prototype Story",
-    content: "The Fetch prototype is a great example of rapid execution:\n\n🏃 **Rapid prototyping** - Built a working demo fast\n👔 **Executive presentation** - Demoed directly to CEO and Chief of Staff\n📱 **Mobile-first** - Built for the modern user experience\n💡 **Product thinking** - Not just code, but solving real user problems\n\nSometimes the best way to explain an idea is to build it!"
   },
   {
     title: "UFO Analysis Insights",

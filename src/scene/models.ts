@@ -115,33 +115,6 @@ export const parachute = (): THREE.Group => {
   return canopy;
 };
 
-/** A golden retriever, sitting, facing -x. `tail` is exposed so it can wag. */
-export const dog = () => {
-  const gold = '#d99a45';
-  const cream = '#f0c98a';
-  const dark = '#2a211c';
-  const tail = group(soft([0.9, 0.24, 0.24], 0.1, cream, [0.42, 0, 0], [0, 0, 0.35]));
-  tail.position.set(0.72, 0.36, 0);
-  const root = group(
-    soft([0.95, 1.5, 0.8], 0.26, gold, [0.2, 0.95, 0], [0, 0, 0.42]),
-    soft([0.5, 0.95, 0.62], 0.2, cream, [-0.26, 1.15, 0], [0, 0, 0.2]),
-    soft([0.95, 0.5, 1.05], 0.2, gold, [0.3, 0.28, 0]),
-    box([0.22, 1, 0.22], gold, [-0.42, 0.5, 0.24]),
-    box([0.22, 1, 0.22], gold, [-0.42, 0.5, -0.24]),
-    soft([0.5, 0.8, 0.55], 0.18, gold, [-0.2, 1.65, 0], [0, 0, 0.3]),
-    soft([0.75, 0.66, 0.68], 0.2, gold, [-0.34, 2, 0]),
-    soft([0.48, 0.32, 0.4], 0.12, cream, [-0.78, 1.9, 0]),
-    box([0.12, 0.13, 0.17], dark, [-1.02, 1.99, 0]),
-    box([0.06, 0.12, 0.1], dark, [-0.72, 2.12, 0.2]),
-    box([0.06, 0.12, 0.1], dark, [-0.72, 2.12, -0.2]),
-    soft([0.36, 0.58, 0.14], 0.06, '#b87830', [-0.2, 1.92, 0.4], [0.16, 0, 0]),
-    soft([0.36, 0.58, 0.14], 0.06, '#b87830', [-0.2, 1.92, -0.4], [-0.16, 0, 0]),
-    box([0.28, 0.06, 0.2], '#e0685f', [-0.86, 1.71, 0]),
-    tail
-  );
-  return { root, tail };
-};
-
 /* ---------- The visitor ---------- */
 
 export const ufo = () => {
@@ -354,59 +327,6 @@ export const hall = (): THREE.Group => {
     mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.9, 10), paint(shade), [0, 8.5, 0]),
     mesh(new THREE.ConeGeometry(0.42, 0.9, 10), paint('#d8a93c'), [0, 9.35, 0])
   );
-};
-
-export const phone = () => {
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 512;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const screen = new THREE.Mesh(new RoundedBoxGeometry(4.5, 9.1, 0.1, 3, 0.04), new THREE.MeshBasicMaterial({ map: texture }));
-  screen.position.z = 0.4;
-  // RoundedBox UVs are per-face, so the front face shows the whole canvas.
-  const root = group(mesh(new RoundedBoxGeometry(5, 9.8, 0.8, 4, 0.38), paint('#20282b')), screen);
-  const draw = (scroll: number) => {
-    const c = canvas.getContext('2d')!;
-    c.fillStyle = '#fff6ea';
-    c.fillRect(0, 0, 256, 512);
-    const colors = ['#f2a33c', '#3f8f86', '#c4382a', '#6fa03c'];
-    const pitch = 150;
-    for (let i = 0; i < 5; i++) {
-      const y = 96 + i * pitch - (scroll % pitch);
-      const id = i + Math.floor(scroll / pitch);
-      c.fillStyle = '#ffffff';
-      c.beginPath();
-      c.roundRect(16, y, 224, 134, 16);
-      c.fill();
-      c.fillStyle = colors[id % 4];
-      c.beginPath();
-      c.roundRect(28, y + 12, 80, 110, 10);
-      c.fill();
-      c.fillStyle = '#22302c';
-      c.fillRect(122, y + 22, 100, 12);
-      c.fillStyle = '#c8cfc9';
-      c.fillRect(122, y + 46, 84, 8);
-      c.fillRect(122, y + 62, 94, 8);
-      c.fillStyle = colors[(id + 1) % 4];
-      c.beginPath();
-      c.roundRect(122, y + 88, 70, 26, 13);
-      c.fill();
-    }
-    c.fillStyle = '#20282b';
-    c.fillRect(0, 0, 256, 76);
-    c.fillStyle = '#ffffff';
-    c.beginPath();
-    c.roundRect(20, 38, 130, 18, 9);
-    c.fill();
-    c.fillStyle = '#f2a33c';
-    c.beginPath();
-    c.arc(224, 47, 14, 0, Math.PI * 2);
-    c.fill();
-    texture.needsUpdate = true;
-  };
-  draw(0);
-  return { root, draw };
 };
 
 /** A giant studio microphone, with a lamp that lights while someone is talking. */

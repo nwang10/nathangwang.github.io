@@ -14,7 +14,6 @@ const intentMap: Record<string, string[]> = {
   lumen: ['lumen', 'django'],
   cyber: ['cybersecurity', 'security', 'exact sciences', 'crowdstrike', 'firewall', 'firewalls'],
   attentioflow: ['attentioflow', 'attention flow', 'cognitive', 'focus'],
-  fetch: ['fetch', 'prototype'],
   ufo: ['ufo', 'ufos', 'alien', 'aliens', 'sightings'],
   resume: ['resume', 'cv'],
   projects: ['project', 'projects', 'built', 'made', 'created', 'work on'],
