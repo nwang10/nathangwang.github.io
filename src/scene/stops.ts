@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { StopId } from './types';
-import { barn, box, cellTower, cow, dog, glow, group, hall, mailbox, mesh, microphone, moo, paint, phone, serverRack, silo, spreadsheet, trophy, utilityPole } from './models';
+import { barn, box, cellTower, cow, diningTable, dog, glow, group, hall, mailbox, menuBoard, mesh, microphone, moo, paint, phone, serverRack, silo, spreadsheet, trophy, utilityPole } from './models';
 
 export interface StopView {
   /** Position along the road. Everything below is relative to it. */
@@ -23,15 +23,16 @@ const view = (index: number, v: Omit<StopView, 'x'>): StopView => ({ x: index * 
 export const views: Record<StopId, StopView> = {
   hero: view(0, { camera: [0, 6, 35], look: [0, 4.9, 0], ufo: [0, 11, 0], beam: 1, scale: 1, side: 0 }),
   ibm: view(1, { camera: [-3, 4.6, 27], look: [0, 5.6, 0], ufo: [5.5, 12.6, -4], beam: 0, scale: 0.8, side: 1 }),
-  att: view(2, { camera: [4, 4, 28], look: [0, 7.6, 0], ufo: [3, 12.4, 2], beam: 1, scale: 0.9, side: 1 }),
-  lumen: view(3, { camera: [-7, 5.5, 24], look: [0, 5.2, 0], ufo: [0, 9.8, 1], beam: 0.8, scale: 0.8, side: 1 }),
-  uw: view(4, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
-  exact: view(5, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
-  attentioflow: view(6, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
-  fetch: view(7, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
-  sightings: view(8, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
-  excel: view(9, { camera: [5, 4.4, 29], look: [0, 6.4, 0], ufo: [-6.4, 13.6, -3], beam: 0, scale: 0.7, side: 1 }),
-  contact: view(10, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
+  longhorn: view(2, { camera: [1.5, 4.8, 20], look: [0, 3.9, 0], ufo: [-1.4, 7.7, 0.6], beam: 0.45, scale: 0.7, side: 1 }),
+  att: view(3, { camera: [4, 4, 28], look: [0, 7.6, 0], ufo: [3, 12.4, 2], beam: 1, scale: 0.9, side: 1 }),
+  lumen: view(4, { camera: [-7, 5.5, 24], look: [0, 5.2, 0], ufo: [0, 9.8, 1], beam: 0.8, scale: 0.8, side: 1 }),
+  uw: view(5, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
+  exact: view(6, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
+  attentioflow: view(7, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
+  fetch: view(8, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
+  sightings: view(9, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
+  excel: view(10, { camera: [5, 4.4, 29], look: [0, 6.4, 0], ufo: [-6.4, 13.6, -3], beam: 0, scale: 0.7, side: 1 }),
+  contact: view(11, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
 };
 
 export interface Stop {
@@ -95,6 +96,50 @@ const ibm = (): Stop => {
       }
       bars.instanceMatrix.needsUpdate = true;
       if (bars.instanceColor) bars.instanceColor.needsUpdate = true;
+    }
+  };
+};
+
+const longhorn = (): Stop => {
+  // Dinner service. The cows are the guests here, and the special is grass.
+  const object = group();
+  const board = menuBoard();
+  board.position.set(3.5, 0, -2.2);
+  board.rotation.y = -0.12;
+  object.add(board);
+  const plates: THREE.Object3D[] = [];
+  const guests: THREE.Object3D[] = [];
+  for (const [x, z] of [[-1.5, 1]]) {
+    const { root, plate } = diningTable();
+    root.position.set(x, 0, z);
+    object.add(root);
+    plates.push(plate);
+    for (const side of [-1, 1]) {
+      const guest = cow();
+      guest.position.set(x + side * 2.55, 0, z - 0.7);
+      guest.rotation.y = side < 0 ? 0.12 : Math.PI - 0.12;
+      guest.scale.setScalar(0.85);
+      object.add(guest);
+      guests.push(guest);
+    }
+  }
+  return {
+    object,
+    update: (t) => {
+      plates.forEach((plate, i) => {
+        // Each dish floats down from the ship, is enjoyed, and is cleared away.
+        const u = fract(t * 0.14 + i * 0.5);
+        const drop = u < 0.35 ? (1 - u / 0.35) ** 2 : u > 0.8 ? ((u - 0.8) / 0.2) ** 2 : 0;
+        plate.position.y = 1.72 + drop * 6;
+        plate.position.x = drop * 0.2;
+        plate.rotation.y = drop * 5;
+        plate.scale.setScalar(1 - drop * 0.75);
+      });
+      guests.forEach((guest, i) => {
+        const u = fract(t * 0.14 + Math.floor(i / 2) * 0.5);
+        const eating = u > 0.4 && u < 0.78 ? 1 : 0;
+        guest.rotation.z = (i % 2 ? 1 : -1) * eating * Math.abs(Math.sin(t * 5 + i)) * 0.06;
+      });
     }
   };
 };
@@ -470,6 +515,7 @@ export const createStops = (small: boolean) => {
   const sky = sightings(small);
   const stops: Partial<Record<StopId, Stop>> = {
     ibm: ibm(),
+    longhorn: longhorn(),
     att: att(),
     lumen: lumen(),
     uw: uw(),

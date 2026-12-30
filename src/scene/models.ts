@@ -544,6 +544,56 @@ export const spreadsheet = () => {
   return { root, draw };
 };
 
+/** A round table under a checked cloth, with a covered dish that can come and go. */
+export const diningTable = () => {
+  const { context: c, texture } = canvasTexture(256, 256);
+  for (let i = 0; i < 64; i++) {
+    c.fillStyle = (i + Math.floor(i / 8)) % 2 ? '#c4382a' : '#fff7ea';
+    c.fillRect((i % 8) * 32, Math.floor(i / 8) * 32, 32, 32);
+  }
+  const cloth = new THREE.MeshLambertMaterial({ map: texture });
+  const drape = new THREE.MeshLambertMaterial({ color: '#c4382a', side: THREE.DoubleSide, flatShading: true });
+  const salad = [0, 1, 2, 3, 4].map((i) =>
+    mesh(new THREE.IcosahedronGeometry(0.2, 0), paint(i % 2 ? '#6fa03c' : '#8cc152'), [Math.cos(i * 1.26) * 0.24, 0.2, Math.sin(i * 1.26) * 0.24])
+  );
+  const plate = group(
+    mesh(new THREE.CylinderGeometry(0.62, 0.42, 0.1, 20), paint('#ffffff'), [0, 0.05, 0]),
+    ...salad,
+    mesh(new THREE.IcosahedronGeometry(0.1, 1), paint('#e0503f'), [0.1, 0.36, 0.1])
+  );
+  plate.position.y = 1.72;
+  const glass = (x: number, z: number) => mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.42, 10), paint('#bfe3e0'), [x, 1.92, z]);
+  const root = group(
+    mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.6, 8), paint('#6d4d35'), [0, 0.8, 0]),
+    mesh(new THREE.CylinderGeometry(0.75, 0.8, 0.12, 16), paint('#6d4d35'), [0, 0.06, 0]),
+    mesh(new THREE.CylinderGeometry(1.4, 1.52, 0.6, 16, 1, true), drape, [0, 1.38, 0]),
+    mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.06, 28), cloth, [0, 1.69, 0]),
+    glass(-0.92, 0.45),
+    glass(0.92, 0.45),
+    plate
+  );
+  return { root, plate };
+};
+
+export const menuBoard = () => {
+  const { context: c, texture } = canvasTexture(320, 420);
+  c.fillStyle = '#22302c';
+  c.fillRect(0, 0, 320, 420);
+  c.textAlign = 'center';
+  c.fillStyle = '#f6f18a';
+  c.font = '900 52px "Anybody Variable", "Arial Black", sans-serif';
+  c.fillText('Specials', 160, 82, 280);
+  c.fillStyle = '#ffffff';
+  c.font = '700 38px "Familjen Grotesk Variable", sans-serif';
+  ['Grass', 'More grass', 'Hay, rare', 'No beef'].forEach((dish, i) => c.fillText(dish, 160, 164 + i * 64));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 3), new THREE.MeshBasicMaterial({ map: texture, fog: false }));
+  face.position.z = 0.09;
+  const front = group(box([2.6, 3.3, 0.14], '#8a6b4c'), face);
+  front.position.set(0, 1.75, 0.35);
+  front.rotation.x = -0.18;
+  return group(front, box([2.6, 3.3, 0.14], '#8a6b4c', [0, 1.75, -0.35], [0.18, 0, 0]));
+};
+
 export const trophy = () => {
   const gold = new THREE.MeshPhongMaterial({ color: '#e2aa35', specular: '#fff3c0', shininess: 60, flatShading: true });
   const cup = [[0, 0], [0.5, 0], [0.18, 0.35], [0.16, 0.8], [0.7, 1.2], [0.98, 1.9], [1, 2.4], [0.86, 2.4], [0.8, 1.9], [0, 1.3]].map(([x, y]) => new THREE.Vector2(x, y));

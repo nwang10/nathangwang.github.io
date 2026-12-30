@@ -1,5 +1,5 @@
 /** Landmarks along the road, in scroll order. Sections opt in with `data-stop`. */
-export const stopIds = ['hero', 'ibm', 'att', 'lumen', 'uw', 'exact', 'attentioflow', 'fetch', 'sightings', 'excel', 'contact'] as const;
+export const stopIds = ['hero', 'ibm', 'longhorn', 'att', 'lumen', 'uw', 'exact', 'attentioflow', 'fetch', 'sightings', 'excel', 'contact'] as const;
 
 export type StopId = (typeof stopIds)[number];
 

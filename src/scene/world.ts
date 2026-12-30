@@ -7,7 +7,7 @@ import type { StopId, World, WorldOptions } from './types';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 
-const ROAD_LENGTH = 860;
+const ROAD_LENGTH = 924;
 const damp = (from: number, to: number, rate: number, dt: number) => lerp(from, to, 1 - Math.exp(-rate * dt));
 
 /** Flat where things happen, rolling farmland behind. */
@@ -97,7 +97,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
 
   /* ---------- Land ---------- */
 
-  const landGeometry = new THREE.PlaneGeometry(ROAD_LENGTH, 210, 288, 70).rotateX(-Math.PI / 2).translate(ROAD_LENGTH / 2 - 100, 0, -65).toNonIndexed();
+  const landGeometry = new THREE.PlaneGeometry(ROAD_LENGTH, 210, 308, 70).rotateX(-Math.PI / 2).translate(ROAD_LENGTH / 2 - 100, 0, -65).toNonIndexed();
   const land = landGeometry.attributes.position;
   const shade = new Float32Array(land.count * 3);
   for (let i = 0; i < land.count; i++) land.setY(i, terrain(land.getX(i), land.getZ(i)) - 0.02);
@@ -131,7 +131,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   const roadX = (n: number) => -90 + rand(n) * (ROAD_LENGTH - 30);
 
   const treeMaterial = new THREE.MeshLambertMaterial({ flatShading: true });
-  scatter(620, new THREE.IcosahedronGeometry(1.5, 1), treeMaterial, (i) => {
+  scatter(665, new THREE.IcosahedronGeometry(1.5, 1), treeMaterial, (i) => {
     const row = i % 3;
     const x = row ? roadX(i) : Math.round(roadX(i) / 26) * 26 + rand(i + 2) * 2;
     const z = -24 - rand(i + 900) ** 1.4 * 95;
@@ -142,7 +142,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   });
   const grassMaterial = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   const blade = new THREE.ConeGeometry(0.09, 0.6, 3).translate(0, 0.25, 0);
-  scatter(small ? 6000 : 16500, blade, grassMaterial, (i) => {
+  scatter(small ? 6400 : 17700, blade, grassMaterial, (i) => {
     matrix.position.set(roadX(i), 0, 24 - rand(i + 7000) * 40);
     matrix.rotation.set((rand(i) - 0.5) * 0.6, i, (rand(i + 1) - 0.5) * 0.6);
     matrix.scale.setScalar(0.35 + rand(i + 3) * 0.55);
