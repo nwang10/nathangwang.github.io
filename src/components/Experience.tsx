@@ -8,11 +8,14 @@ export const Experience: React.FC = () => (
           <h2 id={`${job.id}-title`}>{job.company}</h2>
           <p className="panel-role">{job.title}</p>
           <p className="muted">
-            {job.dates}, {job.location}
+            {[job.dates, job.location].filter(Boolean).join(', ')}
           </p>
-          <p className="figure">
-            <strong>{job.figure}</strong> {job.figureLabel}
-          </p>
+          {job.lead && <p className="lead">{job.lead}</p>}
+          {job.figure && (
+            <p className="figure">
+              <strong>{job.figure}</strong> {job.figureLabel}
+            </p>
+          )}
           <ul>
             {job.bullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>

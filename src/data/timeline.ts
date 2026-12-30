@@ -4,11 +4,13 @@ export interface Job {
   id: StopId;
   company: string;
   title: string;
-  location: string;
+  location?: string;
   dates: string;
   /** The one number worth remembering. */
-  figure: string;
-  figureLabel: string;
+  figure?: string;
+  figureLabel?: string;
+  /** Opening line for jobs a number doesn't sum up. */
+  lead?: string;
   bullets: string[];
   skills: string[];
 }
@@ -18,16 +20,29 @@ export const jobs: Job[] = [
     id: 'ibm',
     company: 'IBM',
     title: 'Software Developer',
-    location: 'watsonx Orchestrate',
-    dates: 'Current role',
+    location: 'Durham, NC',
+    dates: 'July 2026 – present',
     figure: 'Six',
-    figureLabel: 'parts of the watsonx voice agent that my team and I test automatically, in Python',
+    figureLabel: 'parts of the watsonx Orchestrate voice agent that my team and I test automatically, in Python',
     bullets: [
       'Conversation: multilingual calls, barge-in and interruptions, and silence management.',
       'Audio: music detection and audio attestation.',
       'Integration: the webhooks that deliver call detail records (CDR).'
     ],
     skills: ['Python', 'Test automation', 'Voice AI', 'Webhooks']
+  },
+  {
+    id: 'longhorn',
+    company: 'LongHorn Steakhouse',
+    title: 'Server',
+    dates: 'May – July 2026',
+    lead: 'I waited tables between graduating and starting at IBM.',
+    bullets: [
+      'Looked after guests from the first hello to the check.',
+      'Worked with the kitchen and the rest of the floor to keep every table moving.',
+      'Practiced the skills no compiler teaches: listening, patience and staying calm in a rush.'
+    ],
+    skills: ['Customer service', 'Communication', 'Teamwork']
   },
   {
     id: 'att',

@@ -1,6 +1,7 @@
 /** Each skill, and where it was actually used. */
 export const places = {
   ibm: 'IBM',
+  longhorn: 'LongHorn Steakhouse',
   att: 'AT&T',
   lumen: 'Lumen',
   uw: 'UW–Madison Cybersecurity',
@@ -22,6 +23,7 @@ export const skills: { name: string; used: Place[] }[] = [
   { name: 'React', used: ['fetch', 'site'] },
   { name: 'Test automation', used: ['ibm'] },
   { name: 'Voice AI', used: ['ibm'] },
+  { name: 'Customer service', used: ['longhorn'] },
   { name: 'Excel', used: ['excel'] },
   { name: 'Java', used: ['att'] },
   { name: 'TypeScript', used: ['fetch', 'site'] },
