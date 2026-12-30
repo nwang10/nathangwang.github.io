@@ -1,30 +1,104 @@
-import { NowDashboard } from '../components/NowDashboard';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { onRepeat, reading } from '../data/now';
+import { fetchLatestCommit, type LatestCommit } from '../lib/github';
+import { fetchMadisonWeather, type Weather } from '../lib/weather';
+
+type Loaded<T> = T | 'loading' | 'failed';
+
+const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+const timeAgo = (timestamp: string) => {
+  const minutes = (Date.parse(timestamp) - Date.now()) / 60_000;
+  if (minutes > -60) return relative.format(Math.round(minutes), 'minute');
+  if (minutes > -1440) return relative.format(Math.round(minutes / 60), 'hour');
+  return relative.format(Math.round(minutes / 1440), 'day');
+};
+
+const madisonTime = () => new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
+
+const useLoaded = <T,>(load: () => Promise<T>) => {
+  const [value, setValue] = useState<Loaded<T>>('loading');
+  useEffect(() => {
+    let current = true;
+    load().then(
+      (result) => current && setValue(result),
+      () => current && setValue('failed')
+    );
+    return () => {
+      current = false;
+    };
+  }, [load]);
+  return value;
+};
 
 export const Now: React.FC = () => {
-  const navigate = useNavigate();
+  const commit = useLoaded<LatestCommit>(fetchLatestCommit);
+  const weather = useLoaded<Weather>(fetchMadisonWeather);
+  const [clock, setClock] = useState(madisonTime);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const interval = setInterval(() => setClock(madisonTime()), 10_000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="min-h-screen pt-24">
-      <motion.div
-        className="container mx-auto px-4 mb-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-      >
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center space-x-2 hover:text-accent transition-colors"
-          style={{ color: 'var(--color-secondary)' }}
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          <span>Back to Home</span>
-        </button>
-      </motion.div>
-
-      <NowDashboard mode="page" />
-    </div>
+    <main className="now">
+      <h1>Right now</h1>
+      <div className="now-grid">
+        <section>
+          <h2>Latest commit</h2>
+          {commit === 'loading' && <p className="muted">Asking GitHub…</p>}
+          {commit === 'failed' && (
+            <p>
+              GitHub isn't answering. See it all on <a href="https://github.com/nwang10">my profile</a>.
+            </p>
+          )}
+          {typeof commit === 'object' && (
+            <>
+              <p className="now-big">{commit.message}</p>
+              <p>
+                <a href={commit.url} target="_blank" rel="noopener noreferrer">
+                  {commit.repo}
+                </a>
+                , {timeAgo(commit.timestamp)}
+              </p>
+            </>
+          )}
+        </section>
+        <section>
+          <h2>Madison, Wisconsin</h2>
+          <p className="now-big">{clock}</p>
+          {typeof weather === 'object' && (
+            <p>
+              {weather.temperature}°F and {weather.description}. Weather from <a href="https://open-meteo.com/">Open-Meteo</a>.
+            </p>
+          )}
+        </section>
+        <section>
+          <h2>Reading</h2>
+          <ul>
+            {reading.map((book) => (
+              <li key={book.title}>
+                <a href={book.url} target="_blank" rel="noopener noreferrer">
+                  {book.title}
+                </a>
+                , {book.author}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h2>On repeat</h2>
+          <ul>
+            {onRepeat.map((song) => (
+              <li key={song.track}>
+                {song.track}, {song.artist}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </main>
   );
 };

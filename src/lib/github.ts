@@ -1,71 +1,26 @@
-import mockData from '../data/now.mock.json';
+const username = import.meta.env.VITE_GITHUB_USERNAME || 'nwang10';
 
-export interface GitHubCommit {
+export interface LatestCommit {
   repo: string;
   message: string;
   timestamp: string;
   url: string;
 }
 
-export interface GitHubStats {
-  publicRepos: number;
-  followers: number;
-  following: number;
-}
-
-export const fetchLatestCommit = async (): Promise<GitHubCommit> => {
-  const username = import.meta.env.VITE_GITHUB_USERNAME || 'nwang10';
-
-  try {
-    // Fetch user's repos
-    const reposResponse = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=10`);
-    if (!reposResponse.ok) throw new Error('Failed to fetch repos');
-
-    const repos = await reposResponse.json();
-
-    // Fetch commits from the most recently updated repo
-    for (const repo of repos) {
-      try {
-        const commitsResponse = await fetch(`https://api.github.com/repos/${username}/${repo.name}/commits?per_page=1`);
-        if (!commitsResponse.ok) continue;
-
-        const commits = await commitsResponse.json();
-        if (commits.length > 0) {
-          const latestCommit = commits[0];
-          return {
-            repo: repo.name,
-            message: latestCommit.commit.message,
-            timestamp: latestCommit.commit.author.date,
-            url: repo.html_url
-          };
-        }
-      } catch {
-        continue;
-      }
-    }
-
-    throw new Error('No commits found');
-  } catch (error) {
-    console.warn('Using mock GitHub data:', error);
-    return mockData.github.lastCommit;
-  }
+const get = async (path: string) => {
+  const response = await fetch(`https://api.github.com${path}`);
+  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+  return response.json();
 };
 
-export const fetchGitHubStats = async (): Promise<GitHubStats> => {
-  const username = import.meta.env.VITE_GITHUB_USERNAME || 'nwang10';
-
-  try {
-    const response = await fetch(`https://api.github.com/users/${username}`);
-    if (!response.ok) throw new Error('Failed to fetch user data');
-
-    const data = await response.json();
-    return {
-      publicRepos: data.public_repos,
-      followers: data.followers,
-      following: data.following
-    };
-  } catch (error) {
-    console.warn('Using mock GitHub stats:', error);
-    return mockData.github.stats;
-  }
+/** The newest commit in the most recently pushed public repo. */
+export const fetchLatestCommit = async (): Promise<LatestCommit> => {
+  const [repo] = await get(`/users/${username}/repos?sort=pushed&per_page=1`);
+  const [latest] = await get(`/repos/${repo.full_name}/commits?per_page=1`);
+  return {
+    repo: repo.name,
+    message: latest.commit.message.split('\n')[0],
+    timestamp: latest.commit.author.date,
+    url: latest.html_url
+  };
 };
