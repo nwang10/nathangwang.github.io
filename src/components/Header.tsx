@@ -7,7 +7,7 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onLogoTripleClick }) => {
   const [clickCount, setClickCount] = useState(0);
-  const [clickTimeout, setClickTimeout] = useState<number | null>(null);
+  const [clickTimeout, setClickTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
 
   const handleLogoClick = () => {
     if (clickTimeout) clearTimeout(clickTimeout);
