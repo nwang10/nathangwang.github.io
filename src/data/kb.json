@@ -1,6 +1,6 @@
 {
   "greetings": [
-    "Hey! 👋 I'm Nathan's AI assistant. Think of me as the friendly guide to his work. What catches your interest?",
+    "Hey! I'm the guide to Nathan's work: scripted, but well briefed. What catches your interest?",
     "Welcome! I'm here to help you explore Nathan's projects, experience, and skills. What would you like to know?",
     "Hi there! I've got the inside scoop on Nathan's work. Ask me anything!"
   ],
@@ -64,7 +64,7 @@
       ]
     },
     "about": {
-      "response": "I'm Nathan Wang, a Computer Science and Business student at UW–Madison (graduating May 2026).\n\nI **build useful software and ship fast**. I've worked at companies like AT&T, Lumen Technologies, and Exact Sciences, tackling everything from large-scale data migrations to cybersecurity automation.\n\nI love rapid prototyping, AI applications, and creating tools that solve real problems. When I'm not coding, I'm exploring new technologies and finding ways to make them practical.\n\nCurrently taking Big Data, AI, and Mobile App Development courses!",
+      "response": "I'm Nathan Wang. I studied Computer Science and Business at UW–Madison, class of 2026.\n\nI **build useful software and ship fast**. I've worked at companies like AT&T, Lumen Technologies, and Exact Sciences, tackling everything from large-scale data migrations to cybersecurity automation.\n\nI love rapid prototyping, AI applications, and creating tools that solve real problems. When I'm not coding, I'm exploring new technologies and finding ways to make them practical.",
       "followUp": [
         "See my experience",
         "View projects",
@@ -72,7 +72,7 @@
       ]
     },
     "education": {
-      "response": "🎓 **University of Wisconsin–Madison**\nBachelor of Business Administration in Computer Science and Business\n📅 Sept 2022 – May 2026\n📍 Madison, WI\n\n**Current Coursework**: Big Data Systems, Artificial Intelligence, Mobile Application Development\n\nThe unique CS + Business combo gives me both technical chops and business acumen!",
+      "response": "🎓 **University of Wisconsin–Madison**\nBachelor of Business Administration in Computer Science and Business\n📅 Sept 2022 – May 2026\n📍 Madison, WI\n\n**Coursework**: Big Data Systems, Artificial Intelligence, Mobile Application Development\n\nThe unique CS + Business combo gives me both technical chops and business acumen!",
       "followUp": [
         "View my experience",
         "See projects",

@@ -6,9 +6,9 @@ export const funFacts = [
   "🚀 Nathan increased MongoDB insertion speed by 70% at AT&T while migrating 100+ million documents. That's a LOT of data!",
   "🔐 He reduced manual PDF processing effort by 90% using Python automation that integrated with Microsoft Outlook.",
   "📊 Fun fact: Nathan's auditing scripts at Lumen logged over 10,000 errors into MongoDB. Finding problems is half the battle!",
-  "🎓 Nathan's studying Computer Science AND Business at UW–Madison. Best of both worlds!",
+  "🎓 Nathan studied Computer Science AND Business at UW–Madison. Best of both worlds!",
   "⚡ This website has Easter eggs! Triple-click the logo in the header for a wild ride.",
-  "🌙 The site theme changes based on time of day. It's morning/day/night aware!"
+  "🌙 The site theme changes based on time of day. You can also change it yourself, top right."
 ];
 
 export const projectDetails = [
