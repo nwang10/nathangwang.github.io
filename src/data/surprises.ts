@@ -1,4 +1,5 @@
 export const funFacts = [
+  "🏆 Nathan is a competitive Excel player: a Microsoft Excel Collegiate Challenge semifinalist, featured in The Washington Post.",
   "🎯 Nathan's superpower? Shipping fast. He built the Fetch prototype demo in record time and presented it to the CEO!",
   "🧠 The AttentioFlow AI project uses PyTorch to predict when you're about to get distracted. It's like having a focus coach in your computer!",
   "👽 For the UFO project, Nathan analyzed 80,000+ sighting descriptions. Turns out people see a lot of weird stuff in the sky!",

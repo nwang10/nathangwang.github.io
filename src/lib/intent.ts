@@ -7,6 +7,8 @@ export interface IntentResponse {
 }
 
 const intentMap: Record<string, string[]> = {
+  ibm: ['ibm', 'watson', 'watsonx', 'orchestrate', 'voice agent', 'current job'],
+  excel: ['excel', 'mecc', 'spreadsheet', 'spreadsheets', 'washington post', 'news', 'championship'],
   att: ['at&t', 'att', 'inlap', 'patent'],
   lumen: ['lumen', 'django'],
   cyber: ['cybersecurity', 'security', 'exact sciences', 'crowdstrike', 'firewall', 'firewalls'],

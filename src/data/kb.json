@@ -15,16 +15,18 @@
       ]
     },
     "internships": {
-      "response": "I've had amazing internship experiences:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
+      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent. Before that, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
       "followUp": [
+        "Tell me about IBM",
         "Tell me about AT&T",
         "Lumen experience",
         "Cybersecurity work"
       ]
     },
     "experience": {
-      "response": "I've had amazing internship experiences:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
+      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent. Before that, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
       "followUp": [
+        "Tell me about IBM",
         "Tell me about AT&T",
         "Lumen experience",
         "Cybersecurity work"
@@ -39,7 +41,7 @@
       ]
     },
     "contact": {
-      "response": "Let's connect!\n\n📧 **Email**: ngwang@wisc.edu\n💼 **LinkedIn**: linkedin.com/in/nathangwang\n💻 **GitHub**: github.com/nwang10\n📱 **Phone**: (331) 229-7983\n📍 **Location**: Madison, WI\n\nI'm always open to interesting opportunities and conversations!",
+      "response": "Let's connect!\n\n📧 **Email**: ngwang@wisc.edu\n💼 **LinkedIn**: linkedin.com/in/nathangwang\n💻 **GitHub**: github.com/nwang10\n📱 **Phone**: (331) 229-7983\n\nI'm always up for interesting projects and conversations!",
       "followUp": [
         "View my resume",
         "See my GitHub",
@@ -47,7 +49,7 @@
       ]
     },
     "skills": {
-      "response": "I work with a diverse tech stack:\n\n**Languages**: Python, Java, JavaScript, TypeScript, SQL, HTML/CSS, VBA\n**Frameworks**: Django, Spring Boot, React, PyTorch\n**Tools**: Docker, Git, MongoDB, Postman, VS Code\n**Libraries**: Pandas, NumPy, Matplotlib, PyMongo, BeautifulSoup4\n**Technologies**: Active Directory, Okta, ServiceNow, CrowdStrike, Itential\n\nI pick up new tech quickly and love learning!",
+      "response": "I work with a diverse tech stack:\n\n**Languages**: Python, Java, JavaScript, TypeScript, SQL, HTML/CSS, VBA\n**Frameworks**: Django, Spring Boot, React, PyTorch\n**Tools**: Docker, Git, MongoDB, Postman, VS Code\n**Testing**: Python test automation for voice AI\n**Libraries**: Pandas, NumPy, Matplotlib, PyMongo, BeautifulSoup4\n**Technologies**: Active Directory, Okta, ServiceNow, CrowdStrike, Itential\n\nI pick up new tech quickly and love learning!",
       "followUp": [
         "Show me your projects",
         "View experience",
@@ -64,7 +66,7 @@
       ]
     },
     "about": {
-      "response": "I'm Nathan Wang. I studied Computer Science and Business at UW–Madison, class of 2026.\n\nI **build useful software and ship fast**. I've worked at companies like AT&T, Lumen Technologies, and Exact Sciences, tackling everything from large-scale data migrations to cybersecurity automation.\n\nI love rapid prototyping, AI applications, and creating tools that solve real problems. When I'm not coding, I'm exploring new technologies and finding ways to make them practical.",
+      "response": "I'm Nathan Wang. I studied Computer Science and Business at UW–Madison, class of 2026, and now I'm a software developer at IBM on watsonx Orchestrate.\n\nI **build useful software and ship fast**. I've worked at companies like AT&T, Lumen Technologies, and Exact Sciences, tackling everything from large-scale data migrations to cybersecurity automation.\n\nI love rapid prototyping, AI applications, and creating tools that solve real problems. When I'm not coding, I'm exploring new technologies and finding ways to make them practical.",
       "followUp": [
         "See my experience",
         "View projects",
@@ -137,11 +139,27 @@
       ]
     },
     "resume": {
-      "response": "The full resume is a PDF, linked at the top of the page and again in the contact section.\n\nThe short version: four internships (AT&T, Lumen, UW–Madison Cybersecurity, Exact Sciences), CS + Business at UW–Madison, and a habit of shipping fast.",
+      "response": "The full resume is a PDF, linked at the top of the page and again in the contact section.\n\nThe short version: software developer at IBM, four internships (AT&T, Lumen, UW–Madison Cybersecurity, Exact Sciences), CS + Business at UW–Madison, and a habit of shipping fast.",
       "followUp": [
         "Your experience",
         "Your projects",
         "Contact info"
+      ]
+    },
+    "ibm": {
+      "response": "**IBM** · Software Developer, watsonx Orchestrate (current role)\n\nNathan works on a team that automates testing for the watsonx voice agent, in Python. The automated tests cover:\n\n• Multilingual calls\n• Music detection\n• Barge-in and interruptions\n• Silence management\n• CDR (call detail record) webhooks\n• Audio attestation",
+      "followUp": [
+        "Tell me about AT&T",
+        "The Excel championship",
+        "Technical skills"
+      ]
+    },
+    "excel": {
+      "response": "Nathan plays competitive Excel. That includes reaching the semifinals of the **Microsoft Excel Collegiate Challenge** in Las Vegas, and The Washington Post covered it in \"Between the sheets at the college Excel championships\".\n\nThe link is in the Competitive Excel section, just before Skills.",
+      "followUp": [
+        "Tell me about IBM",
+        "Your projects",
+        "Surprise me"
       ]
     }
   }
