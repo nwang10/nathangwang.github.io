@@ -16,10 +16,10 @@ const describe = (code: number): string => {
   return 'thunderstorms';
 };
 
-/** Current conditions in Madison, from Open-Meteo (no key needed). */
-export const fetchMadisonWeather = async (): Promise<Weather> => {
+/** Current conditions in Durham, from Open-Meteo (no key needed). */
+export const fetchDurhamWeather = async (): Promise<Weather> => {
   const response = await fetch(
-    'https://api.open-meteo.com/v1/forecast?latitude=43.07&longitude=-89.4&current=temperature_2m,weather_code&temperature_unit=fahrenheit'
+    'https://api.open-meteo.com/v1/forecast?latitude=35.99&longitude=-78.9&current=temperature_2m,weather_code&temperature_unit=fahrenheit'
   );
   if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
   const { current } = await response.json();

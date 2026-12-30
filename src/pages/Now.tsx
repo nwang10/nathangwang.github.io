@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { onRepeat, reading } from '../data/now';
 import { fetchLatestCommit, type LatestCommit } from '../lib/github';
-import { fetchMadisonWeather, type Weather } from '../lib/weather';
+import { fetchDurhamWeather, type Weather } from '../lib/weather';
 
 type Loaded<T> = T | 'loading' | 'failed';
 
@@ -14,7 +14,7 @@ const timeAgo = (timestamp: string) => {
   return relative.format(Math.round(minutes / 1440), 'day');
 };
 
-const madisonTime = () => new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
+const durhamTime = () => new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
 
 const useLoaded = <T,>(load: () => Promise<T>) => {
   const [value, setValue] = useState<Loaded<T>>('loading');
@@ -33,12 +33,12 @@ const useLoaded = <T,>(load: () => Promise<T>) => {
 
 export const Now: React.FC = () => {
   const commit = useLoaded<LatestCommit>(fetchLatestCommit);
-  const weather = useLoaded<Weather>(fetchMadisonWeather);
-  const [clock, setClock] = useState(madisonTime);
+  const weather = useLoaded<Weather>(fetchDurhamWeather);
+  const [clock, setClock] = useState(durhamTime);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const interval = setInterval(() => setClock(madisonTime()), 10_000);
+    const interval = setInterval(() => setClock(durhamTime()), 10_000);
     return () => clearInterval(interval);
   }, []);
 
@@ -67,7 +67,7 @@ export const Now: React.FC = () => {
           )}
         </section>
         <section>
-          <h2>Madison, Wisconsin</h2>
+          <h2>Durham, North Carolina</h2>
           <p className="now-big">{clock}</p>
           {typeof weather === 'object' && (
             <p>

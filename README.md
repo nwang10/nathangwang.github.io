@@ -10,7 +10,7 @@ My portfolio: a Wisconsin dairy farm, my name standing in the pasture, and a UFO
 - **Landmarks.** Cows call a voice agent in several languages for IBM, 420 documents spiral up a beam for the AT&T migration, 504 laptops shut down for Exact Sciences, and 80,000 points sort themselves into clusters for the UFO sightings project.
 - **Three skies.** Dawn, day or night follows your clock. The switch in the header changes it.
 - **Skills with receipts.** Pick a tool to see where I used it.
-- **Now page.** Latest public commit from GitHub, and the time and weather in Madison from Open-Meteo.
+- **Now page.** Latest public commit from GitHub, and the time and weather in Durham from Open-Meteo.
 - **Easter egg.** Triple-click the logo.
 
 Everything is modelled in code: no 3D assets are downloaded. The scene loads after the text, lowers its resolution on slow machines, pauses when covered, and holds still under `prefers-reduced-motion`. Without WebGL you get the same page over a painted sky.

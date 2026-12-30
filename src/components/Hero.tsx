@@ -16,7 +16,7 @@ export const Hero: React.FC<HeroProps> = ({ ready, abducted, onAbduct }) => (
     <div className="hero-copy">
       <p className="hero-line">I build useful software and ship fast.</p>
       <p>
-        Software developer at IBM, on watsonx Orchestrate. Also a competitive Excel player,{' '}
+        Software developer at IBM in Durham, North Carolina. Also a competitive Excel player,{' '}
         <Link className="text-link" to="/#press">
           as seen in The Washington Post
         </Link>
