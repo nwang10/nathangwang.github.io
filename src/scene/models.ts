@@ -409,6 +409,153 @@ export const phone = () => {
   return { root, draw };
 };
 
+/** A giant studio microphone, with a lamp that lights while someone is talking. */
+export const microphone = () => {
+  const steel = '#cfd8d8';
+  const dark = '#26363b';
+  const lamp = glow('#ff5a45');
+  const head = group(
+    mesh(new THREE.CapsuleGeometry(1.35, 1.7, 8, 20), paint(steel)),
+    ...[-1.1, -0.66, -0.22, 0.22, 0.66, 1.1].map((y) =>
+      mesh(new THREE.TorusGeometry(1.36, 0.075, 6, 28), paint(dark), [0, y, 0], [Math.PI / 2, 0, 0])
+    ),
+    ...[0, Math.PI / 4, Math.PI / 2, (Math.PI * 3) / 4].map((a) => mesh(new THREE.TorusGeometry(1.37, 0.05, 6, 28, Math.PI), paint(dark), [0, 0.85, 0], [0, a, 0])),
+    mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.4, 24), paint('#c4382a'), [0, -0.9, 0]),
+    new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), lamp).translateY(-0.9).translateZ(1.45)
+  );
+  head.position.y = 5.6;
+  const root = group(
+    mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.4, 24), paint(dark), [0, 0.2, 0]),
+    mesh(new THREE.CylinderGeometry(0.17, 0.17, 3.2, 10), paint(steel), [0, 1.9, 0]),
+    mesh(new THREE.TorusGeometry(1.85, 0.13, 8, 28, Math.PI), paint(dark), [0, 5.4, 0], [0, 0, Math.PI]),
+    head
+  );
+  return { root, lamp };
+};
+
+const canvasTexture = (width: number, height: number) => {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return { context: canvas.getContext('2d')!, texture };
+};
+
+/** A speech bubble. Cows say it differently in every language. */
+export const moo = (text: string) => {
+  const { context: c, texture } = canvasTexture(256, 160);
+  c.fillStyle = '#ffffff';
+  c.beginPath();
+  c.roundRect(4, 4, 248, 116, 34);
+  c.moveTo(104, 116);
+  c.lineTo(128, 156);
+  c.lineTo(152, 116);
+  c.fill();
+  c.fillStyle = '#10241c';
+  c.font = '900 62px "Anybody Variable", "Arial Black", sans-serif';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText(text, 128, 65, 220);
+  return new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, depthWrite: false, fog: false }));
+};
+
+export const spreadsheet = () => {
+  const { context: c, texture } = canvasTexture(1024, 640);
+  const columns = 8;
+  const rows = 13;
+  const left = 56;
+  const top = 92;
+  const w = (1024 - left) / columns;
+  const h = (640 - top) / rows;
+  const formulas = ['=XLOOKUP(', '=LET(', '=SUMIFS(', '=FILTER(', '=LAMBDA(', '=INDEX('];
+  const cells = columns * rows;
+  const value = (cell: number, round: number) => Math.floor(Math.abs(Math.sin(cell * 12.9 + round * 78.2)) * 9000);
+
+  /** Fills the sheet one cell per step, then clears it for the next round. */
+  const draw = (step: number) => {
+    const round = Math.floor(step / (cells + 14));
+    const active = Math.min(step % (cells + 14), cells - 1);
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, 1024, 640);
+    c.fillStyle = '#17693f';
+    c.fillRect(0, 0, 1024, 52);
+    c.fillStyle = '#e4ebe6';
+    c.fillRect(0, 52, 1024, 40);
+    c.fillRect(0, 52, left, 588);
+    c.font = '700 24px "Familjen Grotesk Variable", sans-serif';
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+    c.fillStyle = '#ffffff';
+    c.fillText(`${formulas[active % formulas.length]}…)`, 20, 27);
+    c.fillStyle = '#33473d';
+    c.textAlign = 'center';
+    for (let x = 0; x < columns; x++) c.fillText(String.fromCharCode(65 + x), left + (x + 0.5) * w, 73);
+    for (let y = 0; y < rows; y++) c.fillText(String(y + 1), left / 2, top + (y + 0.5) * h);
+    c.textAlign = 'right';
+    for (let i = 0; i <= active; i++) {
+      const x = left + (i % columns) * w;
+      const y = top + Math.floor(i / columns) * h;
+      const n = value(i, round);
+      if (n > 5200) {
+        c.fillStyle = n > 7600 ? '#7fcf9b' : '#cdeed6';
+        c.fillRect(x, y, w, h);
+      }
+      c.fillStyle = '#10241c';
+      c.fillText(n.toLocaleString('en-US'), x + w - 12, y + h / 2 + 1);
+    }
+    c.strokeStyle = '#c4d0c8';
+    c.lineWidth = 1.5;
+    c.beginPath();
+    for (let x = 0; x <= columns; x++) {
+      c.moveTo(left + x * w, 52);
+      c.lineTo(left + x * w, 640);
+    }
+    for (let y = 0; y <= rows; y++) {
+      c.moveTo(0, top + y * h);
+      c.lineTo(1024, top + y * h);
+    }
+    c.stroke();
+    c.strokeStyle = '#17693f';
+    c.lineWidth = 6;
+    c.strokeRect(left + (active % columns) * w, top + Math.floor(active / columns) * h, w, h);
+    texture.needsUpdate = true;
+  };
+  draw(0);
+
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 8.5), new THREE.MeshBasicMaterial({ map: texture, fog: false }));
+  screen.position.set(0, 5.2, 0.32);
+  const dark = '#20282b';
+  const lights = [-5.4, -1.8, 1.8, 5.4].map((x) =>
+    group(
+      box([0.7, 0.55, 0.7], dark, [x, 10.35, 0.5], [0.5, 0, 0]),
+      new THREE.Mesh(new THREE.CircleGeometry(0.24, 14), glow('#fff0a8')).translateX(x).translateY(10.25).translateZ(0.95)
+    )
+  );
+  const root = group(
+    box([14.4, 9.3, 0.5], dark, [0, 5.2, 0]),
+    box([0.5, 11.6, 0.5], '#5e7378', [-7.4, 4.6, -0.1]),
+    box([0.5, 11.6, 0.5], '#5e7378', [7.4, 4.6, -0.1]),
+    box([15.3, 0.4, 0.5], '#5e7378', [0, 10.4, -0.1]),
+    box([16, 1.1, 5], '#a92c1c', [0, -0.6, 1.4]),
+    ...lights,
+    screen
+  );
+  return { root, draw };
+};
+
+export const trophy = () => {
+  const gold = new THREE.MeshPhongMaterial({ color: '#e2aa35', specular: '#fff3c0', shininess: 60, flatShading: true });
+  const cup = [[0, 0], [0.5, 0], [0.18, 0.35], [0.16, 0.8], [0.7, 1.2], [0.98, 1.9], [1, 2.4], [0.86, 2.4], [0.8, 1.9], [0, 1.3]].map(([x, y]) => new THREE.Vector2(x, y));
+  return group(
+    box([1.7, 1.4, 1.7], '#26363b', [0, 0.7, 0]),
+    box([1.35, 0.4, 1.35], '#3c5157', [0, 1.6, 0]),
+    mesh(new THREE.LatheGeometry(cup, 20), gold, [0, 1.8, 0]),
+    mesh(new THREE.TorusGeometry(0.42, 0.09, 6, 14), gold, [1.12, 3.6, 0]),
+    mesh(new THREE.TorusGeometry(0.42, 0.09, 6, 14), gold, [-1.12, 3.6, 0])
+  );
+};
+
 /* ---------- Lettering ---------- */
 
 type GlyphKey = keyof typeof glyphs;

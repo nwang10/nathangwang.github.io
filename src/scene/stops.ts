@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { StopId } from './types';
-import { barn, box, cellTower, cow, dog, glow, group, hall, mailbox, mesh, paint, phone, serverRack, silo, utilityPole } from './models';
+import { barn, box, cellTower, cow, dog, glow, group, hall, mailbox, mesh, microphone, moo, paint, phone, serverRack, silo, spreadsheet, trophy, utilityPole } from './models';
 
 export interface StopView {
   /** Position along the road. Everything below is relative to it. */
@@ -22,14 +22,16 @@ const view = (index: number, v: Omit<StopView, 'x'>): StopView => ({ x: index * 
 
 export const views: Record<StopId, StopView> = {
   hero: view(0, { camera: [0, 6, 35], look: [0, 4.9, 0], ufo: [0, 11, 0], beam: 1, scale: 1, side: 0 }),
-  att: view(1, { camera: [4, 4, 28], look: [0, 7.6, 0], ufo: [3, 12.4, 2], beam: 1, scale: 0.9, side: 1 }),
-  lumen: view(2, { camera: [-7, 5.5, 24], look: [0, 5.2, 0], ufo: [0, 9.8, 1], beam: 0.8, scale: 0.8, side: 1 }),
-  uw: view(3, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
-  exact: view(4, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
-  attentioflow: view(5, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
-  fetch: view(6, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
-  sightings: view(7, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
-  contact: view(8, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
+  ibm: view(1, { camera: [-3, 4.6, 27], look: [0, 5.6, 0], ufo: [5.5, 12.6, -4], beam: 0, scale: 0.8, side: 1 }),
+  att: view(2, { camera: [4, 4, 28], look: [0, 7.6, 0], ufo: [3, 12.4, 2], beam: 1, scale: 0.9, side: 1 }),
+  lumen: view(3, { camera: [-7, 5.5, 24], look: [0, 5.2, 0], ufo: [0, 9.8, 1], beam: 0.8, scale: 0.8, side: 1 }),
+  uw: view(4, { camera: [8, 6, 32], look: [0, 6.6, 0], ufo: [6, 13, -6], beam: 0, scale: 0.8, side: 1 }),
+  exact: view(5, { camera: [0, 13, 27], look: [0, 4, 0], ufo: [0, 9.5, 0], beam: 1, scale: 0.9, side: 1 }),
+  attentioflow: view(6, { camera: [-3.4, 6, 28], look: [1.2, 6.4, 0], ufo: [5, 13, -5], beam: 0, scale: 0.7, side: -1 }),
+  fetch: view(7, { camera: [3, 4, 24], look: [0, 5, 0], ufo: [4, 10.5, -5], beam: 0, scale: 0.8, side: -1 }),
+  sightings: view(8, { camera: [0, 3, 27], look: [0, 11, 0], ufo: [0, 4.5, 6], beam: 0, scale: 0.55, side: -1 }),
+  excel: view(9, { camera: [5, 4.4, 29], look: [0, 6.4, 0], ufo: [-6.4, 13.6, -3], beam: 0, scale: 0.7, side: 1 }),
+  contact: view(10, { camera: [0, 4.5, 25], look: [0, 5, 0], ufo: [1, 7.4, 2], beam: 0.8, scale: 1.1, side: 1 })
 };
 
 export interface Stop {
@@ -42,6 +44,60 @@ const color = new THREE.Color();
 const fract = (n: number) => n - Math.floor(n);
 /** Deterministic noise, so the farm looks the same on every visit. */
 export const rand = (n: number) => fract(Math.sin(n * 127.1 + 311.7) * 43758.5453);
+
+const ibm = (): Stop => {
+  // A voice agent under test: callers in several languages, one microphone, one live waveform.
+  const { root: mic, lamp } = microphone();
+  mic.position.set(0, 0, -1.5);
+  const object = group(mic);
+  const callers = ([
+    [-4.4, 1.4, 0.3, 'Moo'],
+    [-2.2, 4.8, 0.7, 'Meuh'],
+    [3.4, 4.4, 2.5, 'モー'],
+    [6.3, 2.2, 2.9, 'Muuu']
+  ] as const).map(([x, z, heading, text]) => {
+    const caller = cow();
+    caller.position.set(x, 0, z);
+    caller.rotation.y = heading;
+    const bubble = moo(text);
+    bubble.position.set(x + (x < 0 ? -0.2 : 0.2), 3.5, z + 0.4);
+    object.add(caller, bubble);
+    return { caller, bubble };
+  });
+  const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 1, 0.2), glow('#ffffff'), 64);
+  bars.frustumCulled = false;
+  object.add(bars);
+  return {
+    object,
+    update: (t) => {
+      const turn = t * 0.62;
+      const speaker = Math.floor(turn) % callers.length;
+      const said = fract(turn);
+      // Every caller gets cut off by the next one: that is the barge-in test. Then a beat of silence.
+      const loud = said < 0.78 ? Math.sin((said / 0.78) * Math.PI) ** 0.4 : 0;
+      callers.forEach(({ caller, bubble }, i) => {
+        const speaking = i === speaker ? loud : 0;
+        bubble.scale.set(2.5 * speaking + 0.001, 1.56 * speaking + 0.001, 1);
+        caller.rotation.z = speaking * Math.sin(t * 14) * 0.03;
+        caller.position.y = speaking * Math.abs(Math.sin(t * 7)) * 0.12;
+      });
+      lamp.color.set(loud > 0.1 ? '#ff5a45' : '#6b2a22');
+      for (let i = 0; i < bars.count; i++) {
+        const u = i / (bars.count - 1) - 0.5;
+        const envelope = Math.cos(u * Math.PI) ** 1.5;
+        const wave = Math.abs(Math.sin(i * 0.9 + t * 9) * Math.sin(i * 0.37 - t * 6 + speaker * 2));
+        dummy.position.set(u * 17, 9.6 + Math.cos(u * 2.4) * 1.6, -3.4);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 0.14 + envelope * loud * wave * 3.6, 1);
+        dummy.updateMatrix();
+        bars.setMatrixAt(i, dummy.matrix);
+        bars.setColorAt(i, color.set(i % 4 ? '#f6f18a' : '#ff8d6b'));
+      }
+      bars.instanceMatrix.needsUpdate = true;
+      if (bars.instanceColor) bars.instanceColor.needsUpdate = true;
+    }
+  };
+};
 
 const att = (): Stop => {
   const { root, beacon } = cellTower();
@@ -361,6 +417,30 @@ const sightings = (small: boolean): Stop & { points: THREE.ShaderMaterial } => {
   return { object: cloud, points, update: (t) => (points.uniforms.time.value = t) };
 };
 
+const excel = (): Stop => {
+  // The esports arena, relocated to a pasture.
+  const { root: board, draw } = spreadsheet();
+  board.position.set(0, 1.2, -3);
+  const cup = trophy();
+  cup.position.set(4.7, 0, 2.6);
+  const crowd = [[-5.4, 5, 1.2], [-2.4, 5.8, 1.5], [0.8, 5.2, 1.8]].map(([x, z, heading]) => {
+    const fan = cow();
+    fan.position.set(x, 0, z);
+    fan.rotation.y = heading;
+    return fan;
+  });
+  let drawn = -1;
+  return {
+    object: group(board, cup, ...crowd),
+    update: (t) => {
+      const step = Math.floor(t * 7);
+      if (step !== drawn) draw((drawn = step));
+      cup.rotation.y = t * 0.6;
+      crowd.forEach((fan, i) => (fan.position.y = Math.max(0, Math.sin(t * 5 + i * 1.9)) * 0.35));
+    }
+  };
+};
+
 const contact = (): Stop => {
   const farm = barn();
   farm.position.set(-12, 0, -9);
@@ -389,6 +469,7 @@ const contact = (): Stop => {
 export const createStops = (small: boolean) => {
   const sky = sightings(small);
   const stops: Partial<Record<StopId, Stop>> = {
+    ibm: ibm(),
     att: att(),
     lumen: lumen(),
     uw: uw(),
@@ -396,6 +477,7 @@ export const createStops = (small: boolean) => {
     attentioflow: attentioflow(),
     fetch: fetchStop(),
     sightings: sky,
+    excel: excel(),
     contact: contact()
   };
   return { stops, points: sky.points };

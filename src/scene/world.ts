@@ -7,7 +7,7 @@ import type { StopId, World, WorldOptions } from './types';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 
-const ROAD_LENGTH = 720;
+const ROAD_LENGTH = 860;
 const damp = (from: number, to: number, rate: number, dt: number) => lerp(from, to, 1 - Math.exp(-rate * dt));
 
 /** Flat where things happen, rolling farmland behind. */
@@ -97,7 +97,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
 
   /* ---------- Land ---------- */
 
-  const landGeometry = new THREE.PlaneGeometry(ROAD_LENGTH, 210, 240, 70).rotateX(-Math.PI / 2).translate(ROAD_LENGTH / 2 - 100, 0, -65).toNonIndexed();
+  const landGeometry = new THREE.PlaneGeometry(ROAD_LENGTH, 210, 288, 70).rotateX(-Math.PI / 2).translate(ROAD_LENGTH / 2 - 100, 0, -65).toNonIndexed();
   const land = landGeometry.attributes.position;
   const shade = new Float32Array(land.count * 3);
   for (let i = 0; i < land.count; i++) land.setY(i, terrain(land.getX(i), land.getZ(i)) - 0.02);
@@ -131,7 +131,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   const roadX = (n: number) => -90 + rand(n) * (ROAD_LENGTH - 30);
 
   const treeMaterial = new THREE.MeshLambertMaterial({ flatShading: true });
-  scatter(520, new THREE.IcosahedronGeometry(1.5, 1), treeMaterial, (i) => {
+  scatter(620, new THREE.IcosahedronGeometry(1.5, 1), treeMaterial, (i) => {
     const row = i % 3;
     const x = row ? roadX(i) : Math.round(roadX(i) / 26) * 26 + rand(i + 2) * 2;
     const z = -24 - rand(i + 900) ** 1.4 * 95;
@@ -142,7 +142,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
   });
   const grassMaterial = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   const blade = new THREE.ConeGeometry(0.09, 0.6, 3).translate(0, 0.25, 0);
-  scatter(small ? 5000 : 14000, blade, grassMaterial, (i) => {
+  scatter(small ? 6000 : 16500, blade, grassMaterial, (i) => {
     matrix.position.set(roadX(i), 0, 24 - rand(i + 7000) * 40);
     matrix.rotation.set((rand(i) - 0.5) * 0.6, i, (rand(i + 1) - 0.5) * 0.6);
     matrix.scale.setScalar(0.35 + rand(i + 3) * 0.55);
@@ -289,10 +289,10 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     const travel = Math.sin(k * Math.PI);
     frame.x = mix((v) => v.x);
     // Narrow screens stand further back to fit the same landmark.
-    const pull = (v: StopView) => (portrait ? (v === views.hero ? 1 : 1.5) : 1);
+    const pull = (v: StopView) => (portrait ? (v === views.hero ? 1 : v === views.excel ? 1.85 : 1.5) : 1);
     frame.camera.set(mix((v) => v.x + v.camera[0]), mix((v) => v.camera[1] + (portrait && v === views.hero ? 4 : 0)) + travel * 5, mix((v) => v.camera[2] * pull(v)) + travel * 8);
     frame.look.set(mix((v) => v.x + v.look[0]), mix((v) => v.look[1]), mix((v) => v.look[2]));
-    frame.ufo.set(mix((v) => v.x + v.ufo[0]), mix((v) => v.ufo[1] - (portrait && v === views.hero ? 2.2 : 0)) + travel * 2, mix((v) => v.ufo[2]) + travel * 4);
+    frame.ufo.set(mix((v) => v.x + v.ufo[0]), mix((v) => v.ufo[1] - (portrait && v === views.hero ? 2.8 : 0)) + travel * 2, mix((v) => v.ufo[2]) + travel * 4);
     frame.beam = mix((v) => v.beam) * (1 - travel);
     frame.scale = mix((v) => v.scale);
     frame.travel = travel;
@@ -489,7 +489,7 @@ export const createWorld = (canvas: HTMLCanvasElement, { reducedMotion, onAbduct
     const w = innerWidth;
     const h = canvas.clientHeight;
     // Slide the picture out from behind the text panel.
-    camera.setViewOffset(w, h, portrait ? 0 : -w * 0.2 * frame.shift, portrait ? h * (0.2 * Math.abs(frame.shift) + 0.15 * frame.hero) : 0, w, h);
+    camera.setViewOffset(w, h, portrait ? 0 : -w * 0.2 * frame.shift, portrait ? h * (0.2 * Math.abs(frame.shift) + 0.2 * frame.hero) : 0, w, h);
     sky.position.copy(camera.position);
     sun.position.set(frame.x + 16, 34, 22);
     sun.target.position.set(frame.x, 2, 0);
