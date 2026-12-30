@@ -1,34 +1,46 @@
+import { useSyncExternalStore } from 'react';
+
 export type TimeTheme = 'morning' | 'day' | 'night';
 
-export const getTimeTheme = (): TimeTheme => {
-  const hour = new Date().getHours();
+export const timeThemes: TimeTheme[] = ['morning', 'day', 'night'];
 
-  if (hour >= 5 && hour < 12) {
-    return 'morning';
-  } else if (hour >= 12 && hour < 18) {
-    return 'day';
-  } else {
-    return 'night';
-  }
+export const getTimeTheme = (hour = new Date().getHours()): TimeTheme => {
+  if (hour >= 5 && hour < 10) return 'morning';
+  if (hour >= 10 && hour < 17) return 'day';
+  return 'night';
 };
 
-export const applyTimeTheme = (): void => {
-  const theme = getTimeTheme();
-  const html = document.documentElement;
+// The visitor's clock decides until they pick a time themselves.
+let override: TimeTheme | null = null;
+let current: TimeTheme = getTimeTheme();
+const listeners = new Set<() => void>();
 
-  // Remove existing theme classes
-  html.classList.remove('morning', 'day', 'night');
-
-  // Add current theme class
-  html.classList.add(theme);
+const refresh = () => {
+  const next = override ?? getTimeTheme();
+  document.documentElement.classList.remove(...timeThemes);
+  document.documentElement.classList.add(next);
+  if (next === current) return;
+  current = next;
+  listeners.forEach((listener) => listener());
 };
 
-export const getThemeDescription = (theme: TimeTheme): string => {
-  const descriptions = {
-    morning: 'Good morning! ☀️ Starting fresh with warm golden tones.',
-    day: 'Good afternoon! 🌤️ Bright and energetic vibes.',
-    night: 'Good evening! 🌙 Relaxing with darker tones.'
-  };
-
-  return descriptions[theme];
+export const startTimeTheme = (): (() => void) => {
+  refresh();
+  const interval = setInterval(refresh, 60_000);
+  return () => clearInterval(interval);
 };
+
+export const cycleTimeTheme = (): void => {
+  override = timeThemes[(timeThemes.indexOf(current) + 1) % timeThemes.length];
+  refresh();
+};
+
+export const currentTimeTheme = (): TimeTheme => current;
+
+export const subscribeTimeTheme = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export const useTimeTheme = (): TimeTheme =>
+  useSyncExternalStore(subscribeTimeTheme, currentTimeTheme);
