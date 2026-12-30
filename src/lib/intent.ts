@@ -6,66 +6,62 @@ export interface IntentResponse {
   followUp?: string[];
 }
 
+const intentMap: Record<string, string[]> = {
+  att: ['at&t', 'att', 'inlap', 'patent'],
+  lumen: ['lumen', 'django'],
+  cyber: ['cybersecurity', 'security', 'exact sciences', 'crowdstrike', 'firewall', 'firewalls'],
+  attentioflow: ['attentioflow', 'attention flow', 'cognitive', 'focus'],
+  fetch: ['fetch', 'prototype'],
+  ufo: ['ufo', 'ufos', 'alien', 'aliens', 'sightings'],
+  resume: ['resume', 'cv'],
+  projects: ['project', 'projects', 'built', 'made', 'created', 'work on'],
+  experience: ['experience', 'internship', 'internships', 'intern', 'work', 'work history', 'job', 'jobs', 'career', 'company', 'companies'],
+  ai: ['ai', 'ai work', 'ai philosophy', 'artificial intelligence', 'machine learning', 'ml', 'neural', 'pytorch'],
+  contact: ['contact', 'contact you', 'email', 'reach', 'linkedin', 'github', 'phone', 'connect', 'hire'],
+  skills: ['skill', 'skills', 'tech', 'technical', 'technology', 'technologies', 'tools', 'language', 'languages', 'stack'],
+  surprise: ['surprise', 'fun', 'cool', 'easter egg', 'hidden', 'secret', 'what else'],
+  education: ['education', 'school', 'university', 'college', 'degree', 'uw', 'wisconsin', 'madison'],
+  // Broad phrases score below any specific topic, so "tell me about AT&T" is about AT&T.
+  about: ['about', 'who are you', 'who is nathan', 'yourself', 'background']
+};
+
+const greetingKeywords = ['hi', 'hello', 'hey', 'greetings', 'sup', 'yo'];
+
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// Whole words only: "yo" must not match "your projects", nor "ai" match "email".
+const mentions = (input: string, keyword: string) =>
+  new RegExp(`(^|[^a-z0-9])${escapeRegExp(keyword)}($|[^a-z0-9])`).test(input);
+
 export const matchIntent = (userInput: string): IntentResponse => {
   const input = userInput.toLowerCase().trim();
 
-  // Check for greetings
-  const greetingKeywords = ['hi', 'hello', 'hey', 'greetings', 'sup', 'yo'];
-  if (greetingKeywords.some(keyword => input.includes(keyword) && input.length < 20)) {
+  let best: { intent: string; score: number } | null = null;
+  for (const [intent, keywords] of Object.entries(intentMap)) {
+    for (const keyword of keywords) {
+      if (!mentions(input, keyword)) continue;
+      // More words beat fewer; ties go to the more specific intent, listed first.
+      const score = intent === 'about' ? 0 : keyword.split(' ').length;
+      if (!best || score > best.score) best = { intent, score };
+    }
+  }
+
+  if (best) {
+    const { response, followUp } = kbData.intents[best.intent as keyof typeof kbData.intents];
+    return {
+      response: response === '{{surprise}}' ? getRandomSurprise() : response,
+      followUp
+    };
+  }
+
+  if (greetingKeywords.some((keyword) => mentions(input, keyword))) {
     return {
       response: kbData.greetings[Math.floor(Math.random() * kbData.greetings.length)],
       followUp: ['Your projects', 'Your experience', 'Your skills', 'Contact info']
     };
   }
 
-  // Match against intent keywords
-  const intentMap: Record<string, string[]> = {
-    projects: ['project', 'projects', 'built', 'made', 'created', 'work on'],
-    internships: ['internship', 'intern', 'job', 'work', 'experience', 'company', 'companies'],
-    experience: ['experience', 'work history', 'jobs', 'career'],
-    ai: ['ai', 'artificial intelligence', 'machine learning', 'ml', 'neural', 'pytorch'],
-    contact: ['contact', 'email', 'reach', 'linkedin', 'github', 'phone', 'connect'],
-    skills: ['skill', 'skills', 'tech', 'technology', 'technologies', 'tools', 'language', 'languages'],
-    surprise: ['surprise', 'fun', 'cool', 'easter egg', 'hidden', 'secret'],
-    about: ['about', 'who are you', 'tell me about', 'yourself', 'background'],
-    education: ['education', 'school', 'university', 'college', 'degree', 'uw', 'wisconsin', 'madison'],
-    attentioflow: ['attentioflow', 'attention flow', 'cognitive'],
-    fetch: ['fetch', 'prototype'],
-    ufo: ['ufo', 'alien', 'sightings']
-  };
-
-  // Find the best matching intent
-  for (const [intent, keywords] of Object.entries(intentMap)) {
-    if (keywords.some(keyword => input.includes(keyword))) {
-      const intentData = kbData.intents[intent as keyof typeof kbData.intents];
-
-      if (typeof intentData === 'object' && 'response' in intentData) {
-        let response = intentData.response;
-
-        // Handle surprise template
-        if (response === '{{surprise}}') {
-          response = getRandomSurprise();
-        }
-
-        return {
-          response,
-          followUp: intentData.followUp
-        };
-      } else if (typeof intentData === 'string') {
-        return {
-          response: intentData,
-          followUp: ['Your projects', 'Your experience', 'Your skills', 'Contact info']
-        };
-      }
-    }
-  }
-
-  // Default response if no intent matched
-  const defaultResponse = kbData.intents.default;
-  return {
-    response: defaultResponse.response,
-    followUp: defaultResponse.followUp
-  };
+  return kbData.intents.default;
 };
 
 export const getQuickReplies = (): string[] => {
