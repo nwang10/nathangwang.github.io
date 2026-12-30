@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 interface HeaderProps {
   onLogoTripleClick: () => void;
@@ -111,8 +112,8 @@ export const Header: React.FC<HeaderProps> = ({ onLogoTripleClick }) => {
             </button>
           </li>
           <li>
-            <a
-              href="/now"
+            <Link
+              to="/now"
               className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline inline-block"
               style={{
                 color: 'var(--color-text-muted)',
@@ -128,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({ onLogoTripleClick }) => {
               }}
             >
               Now
-            </a>
+            </Link>
           </li>
           <li>
             <button
@@ -214,12 +215,12 @@ export const Header: React.FC<HeaderProps> = ({ onLogoTripleClick }) => {
             </button>
           </li>
           <li>
-            <a
-              href="/now"
+            <Link
+              to="/now"
               className="block hover:text-accent transition-colors duration-200"
             >
               Now
-            </a>
+            </Link>
           </li>
           <li>
             <button
