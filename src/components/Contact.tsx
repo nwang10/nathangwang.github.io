@@ -12,7 +12,7 @@ export const Contact: React.FC = () => (
   <section id="contact" className="stop" data-stop="contact" aria-labelledby="contact-title">
     <div className="panel">
       <h2 id="contact-title">Make contact</h2>
-      <p className="lead">Open to new roles, interesting projects and good collaborators.</p>
+      <p className="lead">Always up for interesting projects, good collaborators and spreadsheet duels.</p>
       <ul className="links">
         {links.map(({ label, value, href }) => (
           <li key={label}>

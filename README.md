@@ -7,7 +7,7 @@ My portfolio: a Wisconsin dairy farm, my name standing in the pasture, and a UFO
 ## What's in the field
 
 - **Tractor beam.** Hover over letters and cows to lift them. Hold a cow in the beam and it is abducted, then returned by parachute.
-- **Landmarks.** 420 documents spiral up a beam for the AT&T migration, 504 laptops shut down for Exact Sciences, and 80,000 points sort themselves into clusters for the UFO sightings project.
+- **Landmarks.** Cows call a voice agent in several languages for IBM, 420 documents spiral up a beam for the AT&T migration, 504 laptops shut down for Exact Sciences, and 80,000 points sort themselves into clusters for the UFO sightings project.
 - **Three skies.** Dawn, day or night follows your clock. The switch in the header changes it.
 - **Skills with receipts.** Pick a tool to see where I used it.
 - **Now page.** Latest public commit from GitHub, and the time and weather in Madison from Open-Meteo.
@@ -30,6 +30,7 @@ Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`
 | To change | Edit |
 | --- | --- |
 | Jobs | `src/data/timeline.ts` |
+| Press | `src/data/press.ts`, `src/components/Press.tsx` |
 | Projects | `src/data/projects.ts` |
 | Skills and where they were used | `src/data/skills.ts` |
 | Chat answers | `src/data/kb.json`, `src/lib/intent.ts` |
