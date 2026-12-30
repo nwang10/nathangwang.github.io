@@ -92,3 +92,9 @@
   color: #00ffff;
   font-weight: bold;
 }
+
+/* The takeover brings its own glass, since the real site no longer has any. */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.85);
+  color: #12211c;
+}

@@ -1,240 +1,72 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { cycleTimeTheme, timeThemes, useTimeTheme, type TimeTheme } from '../lib/timeTheme';
 
 interface HeaderProps {
   onLogoTripleClick: () => void;
 }
 
+const sections = [
+  { label: 'Experience', to: '/#experience' },
+  { label: 'Projects', to: '/#projects' },
+  { label: 'Skills', to: '/#skills' },
+  { label: 'Now', to: '/now' },
+  { label: 'Contact', to: '/#contact' }
+];
+
+const names: Record<TimeTheme, string> = { morning: 'Dawn', day: 'Day', night: 'Night' };
+
+const SkyIcon: React.FC<{ theme: TimeTheme }> = ({ theme }) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    {theme === 'night' && <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="currentColor" />}
+    {theme === 'day' && (
+      <>
+        <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" />
+      </>
+    )}
+    {theme === 'morning' && (
+      <>
+        <path d="M7 17a5 5 0 0 1 10 0Z" fill="currentColor" />
+        <path d="M2 17h20M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2" />
+      </>
+    )}
+  </svg>
+);
+
 export const Header: React.FC<HeaderProps> = ({ onLogoTripleClick }) => {
-  const [clickCount, setClickCount] = useState(0);
-  const [clickTimeout, setClickTimeout] = useState<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState(false);
+  const theme = useTimeTheme();
+  const next = timeThemes[(timeThemes.indexOf(theme) + 1) % timeThemes.length];
+  const clicks = useRef<number[]>([]);
 
   const handleLogoClick = () => {
-    if (clickTimeout) clearTimeout(clickTimeout);
-
-    const newCount = clickCount + 1;
-    setClickCount(newCount);
-
-    if (newCount === 3) {
-      onLogoTripleClick();
-      setClickCount(0);
-    } else {
-      const timeout = setTimeout(() => {
-        setClickCount(0);
-      }, 500);
-      setClickTimeout(timeout);
-    }
-  };
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    const now = Date.now();
+    clicks.current = [...clicks.current.filter((at) => now - at < 900), now];
+    if (clicks.current.length < 3) return;
+    clicks.current = [];
+    onLogoTripleClick();
   };
 
   return (
-    <motion.header
-      className="fixed top-0 left-0 right-0 z-50 glass-effect"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: 'spring', stiffness: 100 }}
-    >
-      <nav className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <button
-          onClick={handleLogoClick}
-          className="text-2xl font-bold gradient-text cursor-pointer hover:scale-110 transition-transform"
-          aria-label="Nathan Wang logo - click three times for a surprise"
-        >
-          NW
-        </button>
-
-        <ul className="hidden md:flex space-x-1">
-          <li>
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline"
-              style={{
-                color: 'var(--color-text-muted)',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--color-accent)';
-                e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--color-text-muted)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              Projects
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => scrollToSection('experience')}
-              className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline"
-              style={{
-                color: 'var(--color-text-muted)',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--color-accent)';
-                e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--color-text-muted)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              Experience
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => scrollToSection('skills')}
-              className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline"
-              style={{
-                color: 'var(--color-text-muted)',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--color-accent)';
-                e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--color-text-muted)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              Skills
-            </button>
-          </li>
-          <li>
-            <Link
-              to="/now"
-              className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline inline-block"
-              style={{
-                color: 'var(--color-text-muted)',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--color-accent)';
-                e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--color-text-muted)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              Now
-            </Link>
-          </li>
-          <li>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="px-4 py-2 rounded-lg font-medium transition-all duration-300 hover:bg-opacity-10 no-underline"
-              style={{
-                color: 'var(--color-text-muted)',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--color-accent)';
-                e.currentTarget.style.backgroundColor = 'rgba(99, 102, 241, 0.1)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--color-text-muted)';
-                e.currentTarget.style.backgroundColor = 'transparent';
-              }}
-            >
-              Contact
-            </button>
-          </li>
-        </ul>
-
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden p-2"
-          onClick={() => {
-            const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenu) {
-              mobileMenu.classList.toggle('hidden');
-            }
-          }}
-          aria-label="Toggle mobile menu"
-        >
-          <svg
-            className="w-6 h-6"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
+    <header className="header">
+      <Link to="/#top" className="logo" onClick={handleLogoClick} aria-label="Nathan Wang, back to top">
+        NW
+      </Link>
+      <nav className={open ? 'nav is-open' : 'nav'} id="nav" aria-label="Main">
+        {sections.map(({ label, to }) => (
+          <Link key={label} to={to} onClick={() => setOpen(false)}>
+            {label}
+          </Link>
+        ))}
       </nav>
-
-      {/* Mobile menu */}
-      <div id="mobile-menu" className="hidden md:hidden px-4 pb-4">
-        <ul className="flex flex-col space-y-4">
-          <li>
-            <button
-              onClick={() => {
-                scrollToSection('projects');
-                document.getElementById('mobile-menu')?.classList.add('hidden');
-              }}
-              className="block hover:text-accent transition-colors duration-200"
-            >
-              Projects
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => {
-                scrollToSection('experience');
-                document.getElementById('mobile-menu')?.classList.add('hidden');
-              }}
-              className="block hover:text-accent transition-colors duration-200"
-            >
-              Experience
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => {
-                scrollToSection('skills');
-                document.getElementById('mobile-menu')?.classList.add('hidden');
-              }}
-              className="block hover:text-accent transition-colors duration-200"
-            >
-              Skills
-            </button>
-          </li>
-          <li>
-            <Link
-              to="/now"
-              className="block hover:text-accent transition-colors duration-200"
-            >
-              Now
-            </Link>
-          </li>
-          <li>
-            <button
-              onClick={() => {
-                scrollToSection('contact');
-                document.getElementById('mobile-menu')?.classList.add('hidden');
-              }}
-              className="block hover:text-accent transition-colors duration-200"
-            >
-              Contact
-            </button>
-          </li>
-        </ul>
-      </div>
-    </motion.header>
+      <button type="button" className="sky-toggle" onClick={cycleTimeTheme} aria-label={`Sky: ${names[theme]}. Change to ${names[next]}`}>
+        <SkyIcon theme={theme} />
+        {names[theme]}
+      </button>
+      <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
+        {open ? 'Close' : 'Menu'}
+      </button>
+    </header>
   );
 };
