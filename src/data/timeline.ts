@@ -15,6 +15,21 @@ export interface Job {
 
 export const jobs: Job[] = [
   {
+    id: 'ibm',
+    company: 'IBM',
+    title: 'Software Developer',
+    location: 'watsonx Orchestrate',
+    dates: 'Current role',
+    figure: 'Six',
+    figureLabel: 'parts of the watsonx voice agent that my team and I test automatically, in Python',
+    bullets: [
+      'Conversation: multilingual calls, barge-in and interruptions, and silence management.',
+      'Audio: music detection and audio attestation.',
+      'Integration: the webhooks that deliver call detail records (CDR).'
+    ],
+    skills: ['Python', 'Test automation', 'Voice AI', 'Webhooks']
+  },
+  {
     id: 'att',
     company: 'AT&T',
     title: 'Software Engineer Intern',

@@ -1,5 +1,6 @@
 /** Each skill, and where it was actually used. */
 export const places = {
+  ibm: 'IBM',
   att: 'AT&T',
   lumen: 'Lumen',
   uw: 'UW–Madison Cybersecurity',
@@ -7,17 +8,21 @@ export const places = {
   attentioflow: 'AttentioFlow AI',
   fetch: 'Fetch prototype',
   sightings: 'UFO sightings',
+  excel: 'Excel Collegiate Challenge',
   site: 'This website'
 } as const;
 
 export type Place = keyof typeof places;
 
 export const skills: { name: string; used: Place[] }[] = [
-  { name: 'Python', used: ['att', 'lumen', 'exact', 'attentioflow', 'sightings'] },
+  { name: 'Python', used: ['ibm', 'att', 'lumen', 'exact', 'attentioflow', 'sightings'] },
   { name: 'Cybersecurity', used: ['uw', 'exact', 'att'] },
   { name: 'MongoDB', used: ['att', 'lumen'] },
   { name: 'Machine learning', used: ['attentioflow', 'sightings', 'att'] },
   { name: 'React', used: ['fetch', 'site'] },
+  { name: 'Test automation', used: ['ibm'] },
+  { name: 'Voice AI', used: ['ibm'] },
+  { name: 'Excel', used: ['excel'] },
   { name: 'Java', used: ['att'] },
   { name: 'TypeScript', used: ['fetch', 'site'] },
   { name: 'Spring Boot', used: ['att'] },
@@ -33,6 +38,7 @@ export const skills: { name: string; used: Place[] }[] = [
   { name: 'Okta', used: ['exact'] },
   { name: 'Active Directory', used: ['exact'] },
   { name: 'Elastic', used: ['uw'] },
+  { name: 'Webhooks', used: ['ibm'] },
   { name: 'VBA', used: ['exact'] }
 ];
 
