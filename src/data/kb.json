@@ -15,7 +15,7 @@
       ]
     },
     "internships": {
-      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent. Before that, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
+      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent in Durham, NC. I spent the two months before that as a server at **LongHorn Steakhouse**. During college, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
       "followUp": [
         "Tell me about IBM",
         "Tell me about AT&T",
@@ -24,7 +24,7 @@
       ]
     },
     "experience": {
-      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent. Before that, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
+      "response": "I'm a software developer at **IBM**, automating tests for the watsonx Orchestrate voice agent in Durham, NC. I spent the two months before that as a server at **LongHorn Steakhouse**. During college, four internships:\n\n• **AT&T** (Summer '25): Migrated 100M+ docs with Spring Boot, built Python automation, invented patent-pending AI network analyzer\n• **Lumen Technologies** (Summer '24): Built REST APIs with Django, optimized backend scripts\n• **UW–Madison Cybersecurity** (Spring '24): Deployed Palo Alto firewalls, directed 150+ incident responses\n• **Exact Sciences** (2023): Automated CrowdStrike decommissions, saved $140K through account optimization\n\nWhich one sounds interesting?",
       "followUp": [
         "Tell me about IBM",
         "Tell me about AT&T",
@@ -41,7 +41,7 @@
       ]
     },
     "contact": {
-      "response": "Let's connect!\n\n📧 **Email**: ngwang@wisc.edu\n💼 **LinkedIn**: linkedin.com/in/nathangwang\n💻 **GitHub**: github.com/nwang10\n📱 **Phone**: (331) 229-7983\n\nI'm always up for interesting projects and conversations!",
+      "response": "Let's connect!\n\n📧 **Email**: ngwang@wisc.edu\n💼 **LinkedIn**: linkedin.com/in/nathangwang\n💻 **GitHub**: github.com/nwang10\n📱 **Phone**: (331) 229-7983\n📍 **Location**: Durham, NC\n\nI'm always up for interesting projects and conversations!",
       "followUp": [
         "View my resume",
         "See my GitHub",
@@ -147,7 +147,7 @@
       ]
     },
     "ibm": {
-      "response": "**IBM** · Software Developer, watsonx Orchestrate (current role)\n\nNathan works on a team that automates testing for the watsonx voice agent, in Python. The automated tests cover:\n\n• Multilingual calls\n• Music detection\n• Barge-in and interruptions\n• Silence management\n• CDR (call detail record) webhooks\n• Audio attestation",
+      "response": "**IBM** · Software Developer, watsonx Orchestrate, Durham, NC (July 2026 – present)\n\nNathan works on a team that automates testing for the watsonx voice agent, in Python. The automated tests cover:\n\n• Multilingual calls\n• Music detection\n• Barge-in and interruptions\n• Silence management\n• CDR (call detail record) webhooks\n• Audio attestation",
       "followUp": [
         "Tell me about AT&T",
         "The Excel championship",
@@ -160,6 +160,14 @@
         "Tell me about IBM",
         "Your projects",
         "Surprise me"
+      ]
+    },
+    "longhorn": {
+      "response": "**LongHorn Steakhouse** · Server (May – July 2026)\n\nNathan waited tables between graduating and starting at IBM: looking after guests, working with the kitchen and the floor team, and staying calm in a rush. Good practice for any job with people in it.",
+      "followUp": [
+        "Tell me about IBM",
+        "Tell me about AT&T",
+        "Technical skills"
       ]
     }
   }
